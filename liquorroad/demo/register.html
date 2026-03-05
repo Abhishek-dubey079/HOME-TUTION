@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 900px;
+            height: 500px;
+            background-color: white;
+            display: flex;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .left-section {
+            flex: 1;
+            background-color: #0a1f44;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .left-section h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .left-section p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .left-section img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .right-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .form-group button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-group button:hover {
+            background-color: #0052cc;
+        }
+
+        .or-divider {
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .or-divider:before, .or-divider:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .or-divider:before {
+            left: 0;
+        }
+
+        .or-divider:after {
+            right: 0;
+        }
+
+        .or-divider span {
+            padding: 0 10px;
+            background: #fff;
+            color: #aaa;
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .google-btn img {
+            margin-right: 10px;
+        }
+
+        .google-btn:hover {
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Left side with background and info -->
+        <div class="left-section">
+            <h2>Razorpay Magic Checkout</h2>
+            <img src="https://via.placeholder.com/200" alt="Magic Checkout">
+            <p>⚡ Boost buyer intent, reduce fake orders, & increase pre-paid order share on Magic Checkout!</p>
+            <a href="#" style="color: white; text-decoration: underline;">Explore Magic Checkout →</a>
+            <p style="margin-top: 20px;">Need help? <a href="#" style="color: white; text-decoration: underline;">Contact Us</a></p>
+        </div>
+
+        <!-- Right side with form -->
+        <div class="right-section">
+            <h2>Sign in to Dashboard</h2>
+
+            <div class="form-group">
+                <input type="text" placeholder=" Enter Name">
+            </div>
+            <div class="form-group">
+                <input type="text" placeholder="Email or Mobile Number">
+            </div>
+
+            <div class="form-group">
+                <input type="text" placeholder="Password">
+            </div>
+
+            <div class="form-group " hidden>
+                <input type="text" placeholder="Enter OTP">
+            </div>
+          
+
+            <div class="form-group">
+                <button>Next</button>
+            </div>
+
+          
+            <!-- <div class="or-divider">
+                <span>or</span>
+            </div> -->
+            <!-- <div class="google-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Logo_2013_Google.png" alt="Google Icon" width="20">
+                <span>Sign in with Google</span>
+            </div> -->
+        </div>
+    </div>
+
+</body>
+</html>

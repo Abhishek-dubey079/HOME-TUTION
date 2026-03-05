@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDFC Bank - RBB 1 Strategy Meet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #e6f4ff;
+            padding: 0;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1a73e8;
+        }
+        .banner img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .button-container {
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #1a73e8;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .file-upload {
+            border: 2px dashed #ccc;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="banner">
+        <img src="./assets/bannerHDFC.jpg" alt="HDFC Bank Dehradun Banner">
+    </div>
+
+    <h1>HDFC Bank - RBB 1 Strategy Meet Dehradun</h1>
+    
+    <form>
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="employee-id">Employee ID *</label>
+            <input type="text" id="employee-id" required>
+        </div>
+
+        <div class="form-group">
+            <label for="first-name">First Name (As per Govt. ID Card) *</label>
+            <input type="text" id="first-name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="last-name">Last Name (As per Govt. ID Card) *</label>
+            <input type="text" id="last-name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="dob">Date of Birth (MM/DD/YYYY) *</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender *</label>
+            <input type="radio" name="gender" value="Male" required> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </div>
+
+        <div class="form-group">
+            <label>Meal Preference *</label>
+            <input type="radio" name="meal" value="Veg" required> Veg
+            <input type="radio" name="meal" value="Non-Veg"> Non-Veg
+            <input type="radio" name="meal" value="Jain"> Jain
+        </div>
+
+        <div class="form-group">
+            <label for="official-email">Email ID (Official) *</label>
+            <input type="email" id="official-email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="personal-email">Email ID (Personal)</label>
+            <input type="email" id="personal-email">
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number (WhatsApp) *</label>
+            <input type="number" id="mobile" required>
+        </div>
+
+        <div class="form-group">
+            <label for="alt-mobile">Alternate Mobile Number</label>
+            <input type="number" id="alt-mobile">
+        </div>
+
+        <div class="form-group">
+            <label for="identity">Proof of Identity *</label>
+            <select id="identity" required>
+                <option value="">Choose</option>
+                <option value="Aadhar">Aadhar</option>
+                <option value="PAN">PAN</option>
+                <option value="Passport">Passport</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="id-number">Identity Card Number *</label>
+            <input type="text" id="id-number" required>
+        </div>
+
+        <div class="form-group">
+            <label for="front-id">Clear Scan of Front Page of Identity Proof *</label>
+            <div class="file-upload">Upload File</div>
+        </div>
+
+        <div class="form-group">
+            <label for="back-id">Clear Scan of Back Page of Identity Proof *</label>
+            <div class="file-upload">Upload File</div>
+        </div>
+
+        <div class="form-group">
+            <label for="city">City *</label>
+            <input type="text" id="city" required>
+        </div>
+
+        <div class="form-group">
+            <label for="state">State *</label>
+            <select id="state" required>
+                <option value="">Choose</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <!-- Add more options as required -->
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="airport">Nearest Airport *</label>
+            <input type="text" id="airport" required>
+        </div>
+
+        <div class="form-group">
+            <label for="distance">Distance from your base location to Airport</label>
+            <input type="text" id="distance">
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" id="confirm" required>
+            <label for="confirm">I hereby confirm all the information entered by me is correct.</label>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" id="attendance" required>
+            <label for="attendance">I confirm my attendance for the Strategy Meet as per the provided schedule.</label>
+        </div>
+
+        <div class="button-container">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

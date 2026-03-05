@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkliquor_road=self.webpackChunkliquor_road||[]).push([[6245],{56245:function(r,e,s){s.r(e),s.d(e,{mapDispatchToProps:function(){return o}});s(72791);var a=s(78687),n=s(80184);const o={};e.default=(0,a.$j)((r=>({})),o)((r=>(0,n.jsx)("div",{children:"page are in progress"})))}}]);
+//# sourceMappingURL=6245.51657e48.chunk.js.map

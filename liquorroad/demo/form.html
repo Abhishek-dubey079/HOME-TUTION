@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar with Form Elements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <link rel="stylesheet" href="./css/style.css">
+ 
+    <style>
+
+.circle-rating {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .circle {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #c3c9d4;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      color: #5e6a80;
+      margin: 0 10px;
+    }
+    .circle:hover {
+      background-color: #e9edf5;
+      cursor: pointer;
+    }
+
+.star-rating {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .star {
+      width: 30px;
+      height: 30px;
+      background-color: #e9edf5;
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+      margin: 0 5px;
+    }
+    .star:hover,
+    .star:hover ~ .star {
+      background-color: #c3c9d4;
+    }
+        table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+    }
+    th {
+      background-color: #e9edf5;
+      font-weight: bold;
+    }
+    .row-header {
+      background-color: #e9edf5;
+      text-align: left;
+    }
+    .radio-cell {
+      width: 50px;
+    }
+    .radio-cell input {
+      margin: 0;
+    }
+    th:first-child {
+      border-top-left-radius: 10px;
+    }
+    th:last-child {
+      border-top-right-radius: 10px;
+    }
+
+
+.fileimage{
+  position: absolute;
+  appearance: none;
+  opacity: 0;
+}
+ .captcha-container {
+      display: flex;
+      flex-direction: column;
+      width: 300px;
+    }
+    .captcha {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      padding: 10px;
+      background-color: #f0f0f0;
+      text-align: center;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .input-fieldd {
+      margin-bottom: 15px;
+    }
+    .sbutton {
+      padding: 10px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .sbutton:hover {
+      background-color: #218838;
+    }
+
+        /* Sidebar styling */
+        .sidebar {
+            width: 300px;
+            background-color: #2e3a47;
+            height: 100vh;
+            position: fixed;
+            color: white;
+            overflow-y: auto;
+            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background-color: #1e272e;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #404b57;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #3d4855;
+        }
+
+        .sidebar ul li i {
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .sidebar ul li span {
+            font-size: 16px;
+        }
+
+        /* Tabbed section header */
+        .sidebar .tabs {
+            display: flex;
+            justify-content: space-around;
+            background-color: #242f38;
+            padding: 10px 0;
+            border-bottom: 1px solid #404b57;
+        }
+
+        .sidebar .tabs div {
+            padding: 5px 10px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .sidebar .tabs div.active {
+            border-bottom: 3px solid orange;
+        }
+
+        .search-bar {
+            padding: 15px;
+            background-color: #1e272e;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        .payments ul li {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #404b57;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .payments ul li img {
+            width: 24px;
+            margin-right: 15px;
+        }
+
+        .payments ul li span {
+            font-size: 16px;
+        }
+
+        .navbasr {
+            display: flex;
+            background: linear-gradient(to right, #fbb03b, #ff6a00); /* Gradient Background */
+            padding: 10px;
+            align-items: center;
+            position: absolute;
+    top: 0;
+    right: 0;
+    width: 78%;
+        }
+
+        .navbasr div {
+            flex: 1;
+            text-align: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbasr .preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-left: 10px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .minput:checked + .slider {
+            background-color: #ff9900;
+        }
+
+        .minput:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+
+
+
+
+        /*  */
+
+        /* Container for the form settings */
+.form-settings {
+  width: 100%;
+  max-width: 600px;
+  background-color: #f8f9fc;
+  border-radius: 8px;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Form header */
+.form-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.settings-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+}
+
+.form-header h1 {
+  font-size: 20px;
+  margin: 0;
+  color: #303545;
+}
+
+.form-header p {
+  margin: 5px 0 0 0;
+  color: #656b8b;
+  font-size: 14px;
+}
+
+/* Form section titles */
+.form-section h2 {
+  font-size: 18px;
+  margin: 20px 0 5px;
+  color: #303545;
+}
+
+.form-section label {
+  display: block;
+  font-size: 14px;
+  color: #656b8b;
+  margin-bottom: 8px;
+}
+
+.form-title {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* Status box */
+.status-box {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 15px;
+  transition: box-shadow 0.3s ease;
+}
+
+.status-box:hover {
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.status-icon img {
+  width: 30px;
+  height: 30px;
+  margin-right: 15px;
+}
+
+.status-text {
+  flex: 1;
+}
+
+.status-title {
+  font-size: 16px;
+  color: #28a745;
+  margin: 0;
+}
+
+.status-text p {
+  margin: 5px 0 0;
+  color: #656b8b;
+  font-size: 14px;
+}
+
+.status-arrow {
+  font-size: 18px;
+  color: #ced4da;
+}
+
+
+
+/* General styling for the form container */
+.email-settings {
+  width: 100%;
+  max-width: 600px;
+  background-color: #f8f9fc;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  display: none;
+}
+
+/* Header styling */
+.email-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.email-header .email-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+}
+
+.email-header h1 {
+  font-size: 20px;
+  color: #303545;
+  margin: 0;
+}
+
+.email-header p {
+  color: #656b8b;
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+/* Email item styling */
+.email-item {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 15px;
+  transition: box-shadow 0.3s ease;
+}
+
+.email-item:hover {
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.email-icon-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.email-icon-box img {
+  width: 30px;
+  height: 30px;
+}
+
+.email-details h2 {
+  font-size: 16px;
+  color: #303545;
+  margin: 0;
+}
+
+.email-details p {
+  font-size: 14px;
+  color: #656b8b;
+  margin: 5px 0 0;
+}
+
+/* Arrow box styling */
+.arrow-box {
+  margin-left: auto;
+  font-size: 18px;
+  color: #ced4da;
+}
+
+.notification-email .email-icon-box {
+  background-color: #ff6f3f;
+}
+
+.autoresponder-email .email-icon-box {
+  background-color: #28a745;
+}
+
+.digest-email .email-icon-box {
+  background-color: #845ef7;
+}
+
+
+.condition-settings {
+  width: 100%;
+  max-width: 600px;
+  background-color: #f8f9fc;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  display: none;
+}
+
+/* Header styling */
+.condition-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.condition-header .condition-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+}
+
+.condition-header h1 {
+  font-size: 20px;
+  color: #303545;
+  margin: 0;
+}
+
+.condition-header p {
+  color: #656b8b;
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+/* Condition item styling */
+.condition-item {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 15px;
+  transition: box-shadow 0.3s ease;
+}
+
+.condition-item:hover {
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.condition-icon-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.condition-icon-box img {
+  width: 30px;
+  height: 30px;
+}
+
+.condition-details h2 {
+  font-size: 16px;
+  color: #303545;
+  margin: 0;
+}
+
+.condition-details p {
+  font-size: 14px;
+  color: #656b8b;
+  margin: 5px 0 0;
+}
+
+/* Arrow box styling */
+.arrow-box {
+  margin-left: auto;
+  font-size: 18px;
+  color: #ced4da;
+}
+
+
+
+
+.sidebarforsetting {
+            width: 250px;
+            background-color: #2C3E50;
+            padding: 20px;
+            height: 100vh;
+            color: white;
+            width: 300px;
+    background-color: #2e3a47;
+    height: 100vh;
+    position: fixed;
+    color: white;
+    overflow-y: auto;
+    box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .menu-item img {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        .menu-item .title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .menu-item .description {
+            font-size: 12px;
+            color: #BDC3C7;
+        }
+
+        .menu-item.conditions {
+            background-color: #34495E;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .menu-item.conditions .title,
+        .menu-item.conditions .description {
+            color: white;
+        }
+
+
+
+        
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+  
+  
+    <div class="sidebar " id="fframe">
+        <div class="sidebar-header">
+            Form Elements
+        </div>
+
+        <!-- Tabbed Navigation -->
+        <div class="tabs">
+            <div class="tab active" onclick="tabsme(0,this)">Basic</div>
+            <div class="tab" onclick="tabsme(1,this)">Payments</div>
+            <div class="tab" onclick="tabsme(2,this)">Widgets</div>
+        </div>
+
+        <!-- Search bar -->
+        <div class="search-bar">
+            <input type="text" placeholder="Search">
+        </div>
+
+        <!-- List of Form Elements -->
+         <div class="basicform boxtabsme activemetab" id="bm0">
+          <ul>
+            <li><i class="fa fa-heading"></i> <span>Heading</span></li>
+            <li><i class="fa fa-user"></i> <span>Full Name</span></li>
+            <li><i class="fa fa-envelope"></i> <span>Email</span></li>
+            <li><i class="fa fa-map-marker"></i> <span>Address</span></li>
+            <li><i class="fa fa-phone"></i> <span>Phone</span></li>
+            <li><i class="fa-solid fa-paragraph"></i> <span>Paragraph</span></li>
+            <li><i class="fa-solid fa-square-caret-down"></i> <span>DropDown</span></li>
+            <li><i class="fa-solid fa-image"></i> <span>Image</span></li>
+            <li><i class="fa-solid fa-file-arrow-up"></i> <span>File Uploader</span></li>
+            <li><i class="fa-regular fa-clock"></i> <span>Time</span></li>
+            <li><i class="fa fa-calendar"></i> <span>Captcha</span></li>  
+            <li><i class="fa-solid fa-keyboard"></i> <span>Input</span></li> 
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Number</span></li> 
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Date Picker</span></li> 
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Appointment</span></li>
+         
+           
+          
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Signature</span></li>
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Fill in the Blank</span></li>
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Product List</span></li>
+        
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span> Long Text</span></li>
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>   Input Table</span></li>
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span> Star Rating</span></li>
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>   Scale Rating</span></li>
+
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Divider</span></li>
+          
+            <li><i class="fa-solid fa-arrow-up-1-9"></i> <span>Page Break</span></li>
+
+     
+
+
+        </ul>
+         </div>
+       
+
+        <div class="payments boxtabsme"  id="bm1">
+          <ul>
+              <li><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Square_Inc._logo.svg" alt="Square"> <span>Square</span></li>
+              <li><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal Business"> <span>PayPal Business</span></li>
+              <li><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal Personal"> <span>PayPal Personal</span></li>
+              <li><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal Invoicing"> <span>PayPal Invoicing</span></li>
+              <li><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/AuthorizeNet_logo.png" alt="Authorize.Net"> <span>Authorize.Net</span></li>
+              <li><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Stripe_Logo%2C_revised_2016.svg" alt="Stripe"> <span>Stripe</span></li>
+          </ul>
+      </div>
+
+      <div class="basicform boxtabsme " id="bm2">
+        <ul>
+          <li><i class="fa-solid fa-calculator"></i> <span>Form Calculation</span></li>
+          <li><i class="fa-solid fa-signature"></i> <span>Signature</span></li>
+          <li><i class="fa-brands fa-d-and-d"></i> <span>Terms & Conditions</span></li>
+          <li><i class="fa-solid fa-camera-rotate"></i> <span>Take Photo</span></li>
+          
+      </ul>
+       </div>
+    </div>
+    <div class="sidebarforsetting dnone" id="sframe">
+      <div class="menu-item">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/settings.png" alt="Settings Icon">
+          <div>
+              <div class="title" onclick="changers('frame1')">FORM SETTINGS</div>
+              <div class="description">Customize form status and properties</div>
+          </div>
+      </div>
+
+      <div class="menu-item">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/email.png" alt="Email Icon">
+          <div>
+              <div class="title" onclick="changers('frame2')">EMAILS</div>
+              <div class="description">Send autoresponders and notifications</div>
+          </div>
+      </div>
+
+      <div class="menu-item conditions">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/condition.png" alt="Conditions Icon">
+          <div>
+              <div class="title" onclick="changers('frame3')">CONDITIONS</div>
+              <div class="description">Set up conditional logic</div>
+          </div>
+      </div>
+  </div>
+
+
+
+
+    <section class="fornsection  py-5 " id="form">
+      <div class="navbasr">
+        <div  onclick="GotoB()">BUILD</div>
+        <div onclick="GotoS()">SETTINGS</div>
+        <div>PUBLISH</div>
+        <div class="preview">
+            Preview Form
+            <label class="switch">
+                <input type="checkbox" class="minput">
+                <span class="slider"></span>
+            </label>
+        </div>
+        
+    </div>
+      <div class="container px-5 mt-5">
+               <div class="text-center mb-5">
+                   <img src="./assets/formbanner.png" class="bannerform" alt="">
+               </div>
+
+               <div class=" bg-white bannerform mx-auto">
+                   <div class="p-4 border-bottom">
+                       <h3 class="">
+                         MDRT Day Training Manila - August 2024
+                       </h3 class="mb-5">
+                   </div>
+                   
+                   <form action="">
+                           <div class="p-4">
+                               <div class="mb-5">
+                                   <label for="exampleFormControlInput1" class="form-label">Employee ID*</label>
+                                   <input type="text" class="form-control w-50" id="exampleFormControlInput1" placeholder="">
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput2" class="form-label ">Mobile Number (Preferably WhatsApp number)*</label>
+                                   <input type="number" class="form-control w-50" id="exampleFormControlInput2" placeholder="">
+                                 </div>
+
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput3" class="form-label">Alternate Mobile Number</label>
+                                   <input type="email" class="form-control w-50" id="exampleFormControlInput3" placeholder="">
+                                 </div>
+
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput4" class="form-label">HDFC Bank Email Id*</label>
+                                   <input type="numer" class="form-control w-50" id="exampleFormControlInput4" placeholder="">
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput5" class="form-label">Personal Email ID*</label>
+                                   <input type="text" class="form-control w-50" id="exampleFormControlInput5" placeholder="">
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput6" class="form-label">Passport Number*</label>
+                                   <input type="text" class="form-control w-50" id="exampleFormControlInput6" placeholder="">
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Date of Birth*</label>
+                                   
+                                     <input type="date" class="form-control w-50" id="exampleFormControlInput7" placeholder="">
+                                 
+                                   
+
+                                 </div>
+
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Place of Birth (As per Passport)*</label>
+                                 
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                  
+                                   
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Place of Issue of Passport*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Passport Date of Issue*</label>
+                                  
+                                     <input type="date" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Passport Date of Expiry (Passport must be valid for 06 months & above i.e 30th Jan 2025 from the departure date )*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">City*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Nearest domestic airport*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Distance from your base location to your nearest domestic airport (km)*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Wheelchair required or not*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">Last 4 digit of HDFC Bank Multi Currency Forex Card(If you don't have a forex card then do apply fast and fill 0000 as your answer below)*</label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+
+                                 <div class="mb-5">
+                                   <h6 class="mb-0">Note :- In case not available, pls apply for one at the nearest branch and submit the details on email in the next 2 days. You may proceed with adding '0000'</h6>
+                                 </div>
+
+
+
+                                 <div class="mb-5">
+                                   <label for="exampleFormControlInput7" class="form-label">12 digit reference number of HDFC Bank Multi Currency Forex Card (starting with 30000XXXXXXX)(If you don't have a forex card then do apply fast and fill 0000-0000-0000 as your answer below)*
+                                   </label>
+                                  
+                                     <input type="text" class="form-control w-50 me-2" id="exampleFormControlInput7" placeholder="">
+                                 
+
+                                 </div>
+
+
+
+                                 <div class="mb-5 position-relative">
+                                   <label for="" class="mb-3">Clear scan of front page of passport (Do not use CamScanner and Doc Scanner)(Scan a proper copy with a scanner)</label>
+                                      <img src="./assets/uploadform.png" class="w-100" alt="">
+                                      <input type="file" class="uploadforminput">
+                                 </div>
+
+                                 <div class="mb-5">
+                                     <img src="./assets/passportimg.png" class="w-100" alt="">
+                                 </div>
+
+                                 <div class="mb-5 position-relative">
+                                   <label for="" class="mb-3">Clear scan of front page of passport (Do not use CamScanner and Doc Scanner)(Scan a proper copy with a scanner)</label>
+                                      <img src="./assets/uploadform.png" class="w-100" alt="">
+                                      <input type="file" class="uploadforminput">
+                                 </div>
+
+
+                                 <div class="mb-5 position-relative">
+                                   <label for="" class="mb-3">Please Upload your Passport Size Photographs , (Upload a colored photo taken no earlier than six months of size 3.5 x 4.5 cm with a white background in 600 DPI with entire face coverage. Distance between the top of the photo and the top of the hair should be 3mm.The head should be centered. A neutral facial expression is required. Smiling is unacceptable.)*</label>
+                                      <img src="./assets/uploadform.png" class="w-100" alt="">
+                                      <input type="file" class="uploadforminput">
+                                 </div>
+
+                                 <div class="mb-5">
+                                       <label for="" class="mb-3">Travelling*</label>
+                                       <div class="form-check">
+                                         <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                         <label class="form-check-label" for="flexRadioDefault1">
+                                          Yes
+                                         </label>
+                                       </div>
+                                       <div class="form-check">
+                                         <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" checked>
+                                         <label class="form-check-label" for="flexRadioDefault2">
+                                          No
+                                         </label>
+                                       </div>
+                                 </div>
+
+                                 <div class="mb-5">
+                                   <p class="mb-3">Subject: Attendance during MDRT Day Training program to be held in Manila - July 2024.I understand that I have been nominated to attend the MDRT Day Training program to be held in Manila - July 2024  and confirm that I would be personally attending all the training events as per the schedule to be held during these days. I also confirm that I will not extend my stay, further than the duration of the training program, and will return once the training is completed as per the schedule. I also understand that I will be representing HDFC Bank to this event and confirm that my conduct always would be in line with the Bank’s Code of Conduct. Any deviation on this observed/highlighted might attract action as per Bank's Guidelines.*</p>
+                                   <div>
+                                     <input class="form-check-input" type="checkbox" id="checkboxNoLabel" value="" aria-label="...">
+                                     <label for="">I Agree </label>
+                                   </div>
+                                 </div>
+
+                                 <button type="submit" class="btn btn-primary">Submit</button>
+                           </div>
+
+
+                            <div class="d-flex p-3 mb-3 border justify-content-center align-items-center">
+                              <div class="form-group pe-3 w-50">
+                                <label for="exampleInputName ">First Name</label>
+                                <input type="email" class="form-control mt-2" id="exampleInputName" aria-describedby="emailHelp" placeholder="Enter First Name">
+                              </div>
+                              <div class="form-group w-50">
+                                <label for="exampleInputlast ">Last Name</label>
+                                <input type="name" class="form-control mt-2" id="exampleInputlast" placeholder="Enter Last Name">
+                              </div>
+                            </div>
+
+                            <div class="p-3 border justify-content-center align-items-center mb-3">
+                              <div class="form-group">
+                                <label for="exampleInputEmail1">Email address</label>
+                                <input type="email" class="form-control mt-2" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+                              </div>
+                            </div>
+
+                            <div class="p-3 border mb-3">   
+                              <h4 class="mb-4">Address Form</h4>
+                             
+
+                                <div class="d-flex align-items-center justify-content-center">
+                                 
+                                    <div class="form-group w-50 pe-2">
+                                        <label for="inputAddress">Street Address</label>
+                                        <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St">
+                                    </div>
+                                
+
+                                <div class="form-group  w-50">
+                                  <label for="inputCity">City</label>
+                                  <input type="text" class="form-control" id="inputCity" placeholder="City">
+                              </div>
+                                </div>
+                                  
+                                  <div class="form-row mt-4">
+                                      
+                                      <div class="d-flex align-items justify-content-center">
+                                        <div class="form-group  w-50 pe-2">
+                                          <label for="inputState">State</label>
+                                          <select id="inputState" class="form-control mt-2">
+                                              <option selected>Choose...</option>
+                                              <option>California</option>
+                                              <option>New York</option>
+                                              <option>Texas</option>
+                                              <!-- Add more states as needed -->
+                                          </select>
+                                      </div>
+                                      <div class="form-group  w-50">
+                                          <label for="inputZip">Zip Code</label>
+                                          <input type="text" class="form-control mt-2" id="inputZip" placeholder="Zip Code">
+                                      </div>
+                                      </div>
+                                     
+                                  </div>
+                                 
+                            
+                            </div>
+
+
+
+                            <div class="border p-3 mb-3">
+                              <div class="form-row">
+                                <div class="form-group ">
+                                    <label for="inputPhone">Phone Number</label>
+                                    <input type="tel" class="form-control mt-2" id="inputPhone" placeholder="(123) 456-7890">
+                                </div>
+                            </div>
+                            </div>
+
+
+                            <div class="border p-3 mb-3">
+                                  <h4 class="mb-3">Select Your Date</h4>
+                                  <div>
+                                        <input type="date" class="w-100 form-control">
+                                  </div>
+                            </div>
+
+
+                            <div class="border p-3 mb-3">
+                              <h4 class="mb-3">Number</h4>
+                              <div>
+                                    <input type="number" class="w-100 form-control">
+                              </div>
+                        </div>
+                           
+
+                        <div class="border p-3">
+                          <h4 class="mb-3">Create Custom Input</h4>
+                          <div>
+                                <input type="text" class="w-100 form-control">
+                          </div>
+                    </div>
+                       
+                           
+                        
+                        <div class="border p-3">
+                          <h4 class="mb-3">Captcha</h4>
+                         
+
+                          <div class="captcha-container">
+                            <div id="captcha" class="captcha"></div>
+                            <input type="text" id="captchaInput" class="input-fieldd" placeholder="Enter captcha here">
+                            <button class="sbutton" onclick="validateCaptcha()">Submit</button>
+                            <div id="result"></div>
+                          </div>
+                        </div>
+
+
+                        <div class="border p-3">
+                          <h4 class="mb-3">Long Text</h4>
+                         
+
+                            <textarea name="" class="w-100 h-100" id=""></textarea>
+                        </div>
+
+
+                        <div class="border p-3 mb-3">
+                          <h4 class="mb-3">Image Placeholder</h4>
+                         
+                            <div>
+                              <input type="file" class="fileimage">
+                              <img src="./assets/image_placeholder.png" alt="">
+                            </div>
+                          
+                        </div>
+
+
+                        <div class="border p-3 mb-3">
+                          <h4 class="mb-3">INput TAable</h4>
+                         
+                            <div>
+                              <table>
+                                <thead>
+                                  <tr>
+                                    <th></th>
+                                    <th>Not Satisfied</th>
+                                    <th>Somewhat Satisfied</th>
+                                    <th>Satisfied</th>
+                                    <th>Any thoughts?</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td class="row-header">Service Quality</td>
+                                    <td class="radio-cell"><input type="radio" name="service" /></td>
+                                    <td class="radio-cell"><input type="radio" name="service" /></td>
+                                    <td class="radio-cell"><input type="radio" name="service" /></td>
+                                    <td></td>
+                                  </tr>
+                                  <tr>
+                                    <td class="row-header">Cleanliness</td>
+                                    <td class="radio-cell"><input type="radio" name="cleanliness" /></td>
+                                    <td class="radio-cell"><input type="radio" name="cleanliness" /></td>
+                                    <td class="radio-cell"><input type="radio" name="cleanliness" /></td>
+                                    <td></td>
+                                  </tr>
+                                  <tr>
+                                    <td class="row-header">Responsiveness</td>
+                                    <td class="radio-cell"><input type="radio" name="responsiveness" /></td>
+                                    <td class="radio-cell"><input type="radio" name="responsiveness" /></td>
+                                    <td class="radio-cell"><input type="radio" name="responsiveness" /></td>
+                                    <td></td>
+                                  </tr>
+                                  <tr>
+                                    <td class="row-header">Friendliness</td>
+                                    <td class="radio-cell"><input type="radio" name="friendliness" /></td>
+                                    <td class="radio-cell"><input type="radio" name="friendliness" /></td>
+                                    <td class="radio-cell"><input type="radio" name="friendliness" /></td>
+                                    <td></td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            
+                            </div>
+                          
+                        </div>
+                        <div class="border p-3 mb-3">
+                          <h4 class="mb-3">star rating</h4>
+                         
+                            <div>
+                              <div class="star-rating">
+                                <div class="star"></div>
+                                <div class="star"></div>
+                                <div class="star"></div>
+                                <div class="star"></div>
+                                <div class="star"></div>
+                              </div>
+                            </div>
+                          
+                        </div>
+
+
+                        <div class="border p-3 mb-3">
+                          <h4 class="mb-3">circle Rating</h4>
+                         
+                            <div>
+                              <div class="circle-rating">
+                                <div class="circle">1</div>
+                                <div class="circle">2</div>
+                                <div class="circle">3</div>
+                                <div class="circle">4</div>
+                                <div class="circle">5</div>
+                              </div>
+                            </div>
+                          
+                        </div>
+
+
+
+                        <!-- for  divider -->
+                        <div class="border  mb-3" style="height: 2px;">
+                         
+                         
+
+                          
+                        </div>
+
+                          <!-- for  page break -->
+                           
+                        <div class="border  mb-3" style="height: 120px">
+                         
+                              <div class="border-top mt-4 p-3">
+                                  
+                              </div>
+
+                          
+                        </div>
+
+
+
+                        <div class="border p-3  mb-3" >
+                         
+                            <div>
+                              <img src="./assets/signature.svg" class="w-50" alt="">
+                            </div>
+
+                      
+                    </div>
+
+
+                   
+
+
+                       
+
+                       
+                   </form>
+               </div>
+      </div>
+ </section>
+
+ <section  class="fornsection py-5 dnone" id="settingform">
+  <div class="navbasr" >
+    <div  onclick="GotoB()">BUILD</div>
+    <div onclick="GotoS()">SETTINGS</div>
+    <div>PUBLISH</div>
+    <div class="preview">
+        Preview Form
+        <label class="switch">
+            <input type="checkbox" class="minput">
+            <span class="slider"></span>
+        </label>
+    </div>
+</div>
+  <div class="form-settings allsetting mx-auto mt-5 " id="frame1" >
+    <div class="form-header ">
+      <img src="settings-icon.png" alt="Settings Icon" class="settings-icon" />
+      <div>
+        <h1>FORM SETTINGS</h1>
+        <p>Customize form status and properties</p>
+      </div>
+    </div>
+  
+    <div class="form-section">
+      <h2>Title</h2>
+      <label for="form-title">Enter a name for your form</label>
+      <input type="text" id="form-title" class="form-title" value="Form" />
+    </div>
+  
+    <div class="form-section">
+      <h2>Form Status</h2>
+      <p>Enable, disable, or conditionally enable your form</p>
+      <div class="status-box">
+        <div class="status-icon">
+          <img src="enabled-icon.png" alt="Enabled Icon" />
+        </div>
+        <div class="status-text">
+          <h3 class="status-title">ENABLED</h3>
+          <p>Your form is currently visible and able to receive submissions</p>
+        </div>
+        <div class="status-arrow">
+          <span>&#x25B6;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="email-settings allsetting mx-auto mt-5 " id="frame2" >
+    <div class="email-header">
+      <img src="new-email-icon.png" alt="New Email Icon" class="email-icon">
+      <div>
+        <h1>NEW EMAIL</h1>
+        <p>Select an email type below to create your email.</p>
+      </div>
+    </div>
+  
+    <div class="email-item notification-email">
+      <div class="email-icon-box">
+        <img src="notification-email-icon.png" alt="Notification Email Icon">
+      </div>
+      <div class="email-details">
+        <h2>NOTIFICATION EMAIL</h2>
+        <p>Receive an email when someone fills out your form</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  
+    <div class="email-item autoresponder-email">
+      <div class="email-icon-box">
+        <img src="autoresponder-email-icon.png" alt="Autoresponder Email Icon">
+      </div>
+      <div class="email-details">
+        <h2>AUTORESPONDER EMAIL</h2>
+        <p>Send an email to the person who fills out your form</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  
+    <div class="email-item digest-email">
+      <div class="email-icon-box">
+        <img src="digest-email-icon.png" alt="Digest Email Icon">
+      </div>
+      <div class="email-details">
+        <h2>DIGEST EMAIL</h2>
+        <p>Receive regular digest emails for new submissions</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="condition-settings allsetting mt-5 mx-auto" id="frame3">
+    <div class="condition-header">
+      <img src="new-condition-icon.png" alt="New Condition Icon" class="condition-icon">
+      <div>
+        <h1>NEW CONDITION</h1>
+        <p>Automatically trigger an action if a condition is met</p>
+      </div>
+    </div>
+  
+    <div class="condition-item">
+      <div class="condition-icon-box">
+        <img src="show-hide-icon.png" alt="Show/Hide Field Icon">
+      </div>
+      <div class="condition-details">
+        <h2>SHOW/HIDE FIELD</h2>
+        <p>Change visibility of specific form fields</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  
+    <div class="condition-item">
+      <div class="condition-icon-box">
+        <img src="update-calculate-icon.png" alt="Update/Calculate Field Icon">
+      </div>
+      <div class="condition-details">
+        <h2>UPDATE/CALCULATE FIELD</h2>
+        <p>Copy a field's value or perform complex calculations</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  
+    <div class="condition-item " >
+      <div class="condition-icon-box">
+        <img src="enable-require-mask-icon.png" alt="Enable/Require/Mask Icon">
+      </div>
+      <div class="condition-details">
+        <h2>ENABLE/REQUIRE/MASK FIELD</h2>
+        <p>Require or disable a field, or set a mask</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  
+    <div class="condition-item">
+      <div class="condition-icon-box">
+        <img src="skip-hide-page-icon.png" alt="Skip/Hide Page Icon">
+      </div>
+      <div class="condition-details">
+        <h2>SKIP TO/HIDE A PAGE</h2>
+        <p>Skip to or hide a specific page</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  
+    <div class="condition-item">
+      <div class="condition-icon-box">
+        <img src="change-thank-you-icon.png" alt="Change Thank You Page Icon">
+      </div>
+      <div class="condition-details">
+        <h2>CHANGE THANK YOU PAGE</h2>
+        <p>Customize your Thank You page action</p>
+      </div>
+      <div class="arrow-box">
+        <span>&#x25B6;</span>
+      </div>
+    </div>
+  </div>
+  
+  
+ </section>
+
+ <script>
+   function changers(val){
+    for (let index = 0; index < document.getElementsByClassName("allsetting").length; index++) {
+      document.getElementsByClassName("allsetting")[index].style.display="none"
+ 
+    }
+    document.getElementById(val).style.display="block"
+   }
+ </script>
+
+ <script>
+     function tabsme(id,e){
+      let a = document.getElementsByClassName("boxtabsme")
+      let b = document.getElementsByClassName("tab")
+           for (let index = 0; index < a.length; index++) {
+
+              a[index].classList.remove("activemetab")
+              b[index].classList.remove("active")
+
+           }
+
+           document.getElementById(`bm${id}`).classList.add("activemetab")
+           e.classList.add("active")
+           
+     }
+
+     function GotoB(){
+         document.getElementById("fframe").style.display="block"
+         document.getElementById("form").style.display="block"
+          document.getElementById("sframe").style.display="none"
+         document.getElementById("settingform").style.display="none"
+     }
+
+     function GotoS(){
+         document.getElementById("fframe").style.display="none"
+         document.getElementById("form").style.display="none"
+          document.getElementById("sframe").style.display="block"
+         document.getElementById("settingform").style.display="block"
+     }
+ </script>
+
+<script>
+  // Function to generate random captcha
+  function generateCaptcha() {
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let captcha = '';
+    for (let i = 0; i < 6; i++) {
+      captcha += characters.charAt(Math.floor(Math.random() * characters.length));
+    }
+    document.getElementById('captcha').innerText = captcha;
+  }
+
+  // Function to validate the entered captcha
+  function validateCaptcha() {
+    const enteredCaptcha = document.getElementById('captchaInput').value;
+    const captcha = document.getElementById('captcha').innerText;
+    if (enteredCaptcha === captcha) {
+      document.getElementById('result').innerText = 'Captcha matched!';
+      document.getElementById('result').style.color = 'green';
+    } else {
+      document.getElementById('result').innerText = 'Captcha does not match, try again!';
+      document.getElementById('result').style.color = 'red';
+    }
+    // Regenerate new captcha after validation
+    generateCaptcha();
+  }
+
+  // Initialize captcha when the page loads
+  window.onload = generateCaptcha;
+</script>
+
+</body>
+</html>

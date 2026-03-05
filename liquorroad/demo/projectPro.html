@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts and Project Panel</title>
+
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7fb;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #fff;
+            border-bottom: 1px solid #d3dce6;
+            margin-left: 72px;
+        }
+
+        .tabs {
+            display: flex;
+            align-items: center;
+        }
+
+        .tabs div {
+            margin-right: 20px;
+            font-size: 14px;
+            color: #576482;
+            cursor: pointer;
+        }
+
+        .tabs div.active {
+            color: #1a73e8;
+            font-weight: 500;
+        }
+
+        .tabs .badge {
+            background-color: #4e8dba;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .controls button {
+            background-color: #f4f7fb;
+            border: 1px solid #d3dce6;
+            padding: 5px 10px;
+            font-size: 14px;
+            margin-right: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .controls button i {
+            margin-right: 5px;
+            color: #576482;
+        }
+
+        .controls .import-btn {
+            background-color: #fff;
+            border: 1px solid #d3dce6;
+        }
+
+        .controls .add-contact-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+        }
+
+        /* Dropdown arrow */
+        .dropdown-arrow {
+            margin-left: 5px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid #576482;
+        }
+
+        .filter-section {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #f4f7fb;
+            margin-left: 67px;
+        }
+
+        .filter-section button {
+            background-color: #fff;
+            border: 1px solid #d3dce6;
+            padding: 5px 10px;
+            font-size: 14px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .company-table {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .table-column {
+            background-color: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 15px;
+            width: 33%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-card {
+            background-color: #f8f9fa;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .company-card h4 {
+            font-size: 16px;
+            color: black;
+            margin-bottom: 5px;
+        }
+
+        .company-card p {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .company-card span {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background-color: #e9f5ff;
+            color: black;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="tabs">
+            <div>My Contacts</div>
+            <div>New Contacts</div>
+            <div class="active">All Contacts <span class="badge">12</span></div>
+            <div>+ 12 more...</div>
+        </div>
+        <div class="controls">
+            <button><i class="fas fa-filter"></i> Customize Contact Cards</button>
+            <button class="import-btn"><i class="fas fa-download"></i> Import Contacts <span class="dropdown-arrow"></span></button>
+            <button class="add-contact-btn"><i class="fas fa-plus"></i> Add Contact</button>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <button>Status <span class="dropdown-arrow"></span></button>
+        <button>Sort by Score <span class="dropdown-arrow"></span></button>
+        <button>Filter by <span class="dropdown-arrow"></span></button>
+    </div>
+
+    <!-- Company Table -->
+    <div class="company-table ms-5">
+        <!-- New Project Column -->
+        <div class="table-column">
+            <h3>New Project</h3>
+            <div class="company-card" id="q1">
+                <h4><a href="./projectProfile.html">Panorama</a></h4>
+                <p>Total PAX</p>
+                <p>Total Travelers</p>
+                <div class="d-flex align-items-center">
+                    <span>Status</span>
+                    <select name="" id="" class="form-select ps-2" onchange="ChangevaluePos(this)">
+                        <option value="new">New</option>
+                        <option value="Underprocess">Under process</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Under Process Column -->
+        <div class="table-column">
+            <h3>Under Process</h3>
+            <div class="company-card boxdrops" id="q2">
+                <h4><a href="./projectProfile.html">Panorama</a></h4>
+                <p>Total PAX</p>
+                <p>Total Travelers</p>
+                <div class="d-flex align-items-center">
+                    <span>Status</span>
+                    <select name="" id="" class="form-select ps-2" onchange="ChangevaluePos(this)">
+                        <option value="Underprocess">Under process</option>
+                        <option value="new">New</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Completed Project Column -->
+        <div class="table-column">
+            <h3>Completed</h3>
+            <div class="company-card boxdrops" id="q3">
+                <h4>Panorama</h4>
+                <p>Total PAX</p>
+                <p>Total Travelers</p>
+                <div class="d-flex align-items-center">
+                    <span>Status</span>
+                    <select name="" id="" class="form-select ps-2" onchange="ChangevaluePos(this)">
+                        <option value="Completed">Completed</option>
+                        <option value="new">New</option>
+                        <option value="Underprocess">Under process</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="rightbar">
+        <div class="mb-3 text-center mt-4">
+            <a href="./index.html"><img src="./assets/sideorangeicon.png" alt="" class="orangeiconleft"></a>
+        </div>
+        <ul class="iconbar">
+            <!-- <li  class="activeliicon"> <a href="./second.html"> <img src="./assets/ficon1.png" alt=""></a></li> -->
+            <li class="tableavtive position-relative"><a href="./index.html" class="text-light"><i
+                        class="fa-solid fa-building"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">Client</p>
+                    </div>
+                </a></li>
+            <!-- <li><a href="./hotel.html"><i class="fa-solid fa-building"></i></a></li> -->
+            <!-- <li><a href="./bar.html"> <img src="./assets/bar-counter.png" alt=""></a></li> -->
+            <!-- <li><a href="./visa.html"><img src="./assets/visa.png" alt=""></a></li> -->
+            <!-- <li><a href="./shield.html"><img src="./assets/shield.png" alt=""></a></li> -->
+            <li class="position-relative"> <a href="./project.html" class="text-light"><i
+                        class="fa-solid fa-diagram-project"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing">Project</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./QcTeam.html" class="text-light"><i
+                        class="fa-solid fa-address-book"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing">Contact</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./setting.html" class="text-light"><i class="fa-solid fa-gear"></i>
+
+                    <div class="tabledivs">
+                        <p class="labelboxing">Setting</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./formlist.html" class="text-light"><i
+                        class="fa-solid fa-align-justify"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">MasterList</p>
+                    </div>
+                </a></li>
+            <li class="position-relative">
+                <i class="fa-solid fa-info  text-light">
+                    <div class="tabledivs">
+                        <select class="labelboxing " onchange="movetopage(this)">
+                            <option value="0">Flight </option>
+                            <option value="1" class="">Ticket</option>
+                        </select>
+                    </div>
+                </i>
+            </li>
+
+            <!-- <li class="position-relative">
+               
+
+                <a href="./projectProfile.html" class="text-light"> <i class="fa-solid fa-id-badge"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">PP</p>
+                    </div>
+                </a>
+
+            </li> -->
+
+
+            <li class="position-relative">
+               
+
+                     <i class="fa-solid fa-list-check text-light"></i>
+                    <div class="mainlistProject">
+                        <div class="">
+                            <p class="listProject mb-2">Hotel
+                                
+                            </p>
+
+                            <div class="innerlisting ms-4">
+                                <p class="listProject mb-1">Hotel1 </p>
+                                <p class="listProject mb-1">Hotel2 </p>
+                          </div>
+                        </div>
+                        <div>
+                            <p class="listProject ">Visa</p>
+                            <div class="innerlisting ms-4">
+                                <p class="listProject mb-1">Visa1 </p>
+                                <p class="listProject mb-1">visa2 </p>
+                          </div>
+                        </div>
+                       
+                    </div>
+                
+
+            </li>
+
+
+            <li class="position-relative">
+               
+
+                <a href="./projectPro.html" class="text-light"> <i class="fa-solid fa-microchip"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">Process</p>
+                    </div>
+                </a>
+
+            </li>
+
+           
+      
+
+        </ul>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+
+    <script>
+        function ChangevaluePos(val) {
+            if (val.value === "new") {
+                document.getElementById("q1").style.display = "block";
+                document.getElementById("q2").style.display = "none";
+                document.getElementById("q3").style.display = "none";
+            } else if (val.value === "Underprocess") {
+                document.getElementById("q1").style.display = "none";
+                document.getElementById("q2").style.display = "block";
+                document.getElementById("q3").style.display = "none";
+            } else if (val.value === "Completed") {
+                document.getElementById("q1").style.display = "none";
+                document.getElementById("q2").style.display = "none";
+                document.getElementById("q3").style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

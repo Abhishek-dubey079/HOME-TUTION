@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Document</title>
+</head>
+
+<style>
+
+.sectionbackground{
+    height: 100vh;
+}
+.folder-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f1f4f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .folder-icon {
+            font-size: 1.5rem;
+            color: #555;
+        }
+        .folder-details {
+            display: flex;
+            flex-direction: column;
+            margin-left: 10px;
+        }
+        .folder-name {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        .folder-info {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        .dot-menu {
+            font-size: 1.2rem;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .modal-header {
+            border-bottom: none;
+        }
+        .modal-body {
+            padding-top: 0;
+        }
+        .form-control {
+            margin-bottom: 10px;
+        }
+        .general-access {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .access-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #d4f8e8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        .access-icon svg {
+            color: green;
+        }
+        .modal-footer {
+            border-top: none;
+            justify-content: flex-end;
+        }
+
+       .teams{ width: 8%;
+    margin-right: 20px;
+}
+</style>
+
+<body>
+
+
+    <section class="sectionbackground p-4 pb-0">
+        <div>
+
+
+
+
+            <div class="d-flex justify-content-end  mediatabs mb-2">
+                <div class="memebrs d-flex align-items-center">
+                    <img src="./assets/email.png" width="10" alt="">
+                    <p class="mb-0 ms-2">Email</p>
+
+                </div>
+                <div class="memebrs d-flex align-items-center">
+                    <img src="./assets/call.png" width="15" alt="">
+                    <p class="mb-0 ms-2"> call log</p>
+
+                </div>
+                <div class="memebrs p-0 d-flex align-items-center">
+                    <div class=" d-flex align-items-center p-1">
+                        <img src="./assets/sms.png" width="15" alt="">
+                        <p class="mb-0 ms-2"> SMS</p>
+
+                    </div>
+                    <div class="border-start p-1 " style="height: 100%;">
+                        <img src="./assets/downarrow.png" width="8" alt="">
+                    </div>
+                </div>
+
+                <div class="memebrs d-flex align-items-center">
+                    <img src="./assets/task.png" width="10" alt="">
+                    <p class="mb-0 ms-2">Task</p>
+
+                </div>
+                <div class="memebrs d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+                    <img src="./assets/meeting.png" width="10" alt="">
+                    <p class="mb-0 ms-2"> meeeting</p>
+
+                </div>
+
+                <div class="memebrs d-flex align-items-center">
+                    <img src="./assets/salesAc.png" width="10" alt="">
+                    <p class="mb-0 ms-2"> sales Activities</p>
+
+                </div>
+                <div class="memebrs p-0 d-flex align-items-center">
+                    <div class=" d-flex align-items-center p-1">
+                        <img src="./assets/deals.png" width="10" alt="">
+                        <p class="mb-0 ms-2"> Add Deal</p>
+
+                    </div>
+                    <div class="border-start p-1" style="height: 100%;">
+                        <img src="./assets/downarrow.png" width="8" alt="">
+                    </div>
+                </div>
+
+                <div class="memebrs p-0 d-flex align-items-center">
+                    <div class=" d-flex align-items-center p-1">
+                        <img src="./assets/deals.png" width="10" alt="">
+                        <p class="mb-0 ms-2" onclick="openme()"> Add Contract</p>
+
+                    </div>
+                    <div class="border-start p-1" style="height: 100%;">
+                        <img src="./assets/downarrow.png" width="8" alt="">
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-2 p-2 border-end leftsideinnerbar">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="./assets/iconpro.png" width="60" height="60" class="circleredius" alt="">
+                        <div class="ms-2">
+                            <p class="mb-0 font13 text-primary font500 ">Panorama</p>
+                            <span class="minifont">Industry Type</span>
+                        </div>
+                    </div>
+
+                    <div class="detailsStart d-flex justify-content-between align-items-center mx-2">
+                        <div>
+                            <div class="d-flex mb-2">
+                                <p class="mb-0 minifont">score</p>
+                                <p class="mb-0 minifont ms-2">Customer fit</p>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <h6 class="mb-0">65</h6>
+                                <img src="./assets/startgrop.png" class="ms-3 starticons" alt="">
+                            </div>
+                        </div>
+
+                        <img src="./assets/arroeblueright.png" width="20" alt="">
+
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between mt-3 mb-3 px-2">
+                        <h6 class="mb-0 font12">Contact information</h6>
+                        <img src="./assets/settingborder.png" width="20" alt="">
+                    </div>
+
+
+
+                    <div>
+                        <ul class="contactinfoul">
+                            <li class=""><a href="./ProjectFlow.html" class="text-dark"><img src="./assets/user.png" alt="">Project Flow</a>   </li>
+
+                            <li class="activeinsideofleftbar" ><a href="./projectProfile.html" class="text-dark"><img src="./assets/grid.png" alt="">Team Mangement</a></li>
+
+                           
+                            <li><img src="./assets/recent.png" alt="">
+                                <a href="./form.html" class="text-dark">Creat Form</a>
+                                    </li>
+
+                            <li><img src="./assets/activity.png" alt="">From Page</li>
+                                    
+                           
+                            <li>
+                                <i class="fa-solid fa-gear me-2"></i>
+   Support Mangement
+                            </li>
+                            <!-- vandor -->
+
+                            <li class="">
+                                <img src="./assets/activity.png" alt="">
+                                <a href="#" class="text-dark">Setting</a>
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-10 px-0  rigthbarsection">
+
+                    <div class="bg-white bg-white h-100">
+
+                        <div class="d-flex justify-content-between p-4">
+                            <h4 class="d-flex align-items-center"><img src="./assets/team.png" class="teams" alt=""> <span class="">Team Mangement</span></h4>
+
+                           
+                        </div>
+                        <div class="row p-3 border-top">
+
+                                <div class="col-md-4">
+                                    <div class="folder-card d-flex">
+                                        <div>
+                                            <div class="d-flex">
+                                                <div class="folder-icon">📁</div>
+                                                <div class="folder-details">
+                                                    <p class="folder-name">Guest Support</p>
+                                                    <p class="folder-info mb-0"></p>
+                                                </div>
+                                            </div>
+                                            <p class="mb-0 desip colorPurple">Saurav@gmail.com</p>
+
+                                        </div>
+                                       
+                                        <div class="dot-menu"  class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#shareModal">⋮</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="folder-card d-flex">
+                                        <div class="d-flex">
+                                            <div class="folder-icon">📁</div>
+                                            <div class="folder-details">
+                                                <p class="folder-name">Ticketing</p>
+                                                <!-- <p class="folder-info">In Shared with me</p> -->
+                                            </div>
+                                        </div>
+                                        <div class="dot-menu">⋮</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="folder-card d-flex">
+                                        <div class="d-flex">
+                                            <div class="folder-icon">📁</div>
+                                            <div class="folder-details">
+                                                <p class="folder-name">Visa</p>
+                                                <p class="folder-info"></p>
+                                            </div>
+                                        </div>
+                                        <div class="dot-menu">⋮</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="folder-card d-flex">
+                                        <div class="d-flex">
+                                            <div class="folder-icon">📁</div>
+                                            <div class="folder-details">
+                                                <p class="folder-name">Transit Hotel</p>
+                                                <p class="folder-info"></p>
+                                            </div>
+                                        </div>
+                                        <div class="dot-menu">⋮</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="folder-card d-flex">
+                                        <div class="d-flex">
+                                            <div class="folder-icon">📁</div>
+                                            <div class="folder-details">
+                                                <p class="folder-name">Hotel</p>
+                                                <p class="folder-info"></p>
+                                            </div>
+                                        </div>
+                                        <div class="dot-menu">⋮</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="folder-card d-flex">
+                                        <div class="d-flex">
+                                            <div class="folder-icon">📁</div>
+                                            <div class="folder-details">
+                                                <p class="folder-name">Tour Manager</p>
+                                                <p class="folder-info"></p>
+                                            </div>
+                                        </div>
+                                        <div class="dot-menu">⋮</div>
+                                    </div>
+                               
+                            </div>
+
+
+                            <div class="col-md-4">
+                                <div class="folder-card d-flex">
+                                    <div class="d-flex">
+                                        <div class="folder-icon">📁</div>
+                                        <div class="folder-details">
+                                            <p class="folder-name">Airport Support</p>
+                                            <p class="folder-info"></p>
+                                        </div>
+                                    </div>
+                                    <div class="dot-menu">⋮</div>
+                                </div>
+                           
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="folder-card d-flex">
+                                <div class="d-flex">
+                                    <div class="folder-icon">📁</div>
+                                    <div class="folder-details">
+                                        <p class="folder-name">Transit (Car/Bus)</p>
+                                        <p class="folder-info"></p>
+                                    </div>
+                                </div>
+                                <div class="dot-menu">⋮</div>
+                            </div>
+                       
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="folder-card d-flex">
+                            <div class="d-flex">
+                                <div class="folder-icon">📁</div>
+                                <div class="folder-details">
+                                    <p class="folder-name">Forex</p>
+                                    <p class="folder-info"></p>
+                                </div>
+                            </div>
+                            <div class="dot-menu">⋮</div>
+                        </div>
+                   
+                </div>
+
+                <div class="col-md-4">
+                    <div class="folder-card d-flex">
+                        <div class="d-flex">
+                            <div class="folder-icon">📁</div>
+                            <div class="folder-details">
+                                <p class="folder-name">Reimbursement</p>
+                                <p class="folder-info"></p>
+                            </div>
+                        </div>
+                        <div class="dot-menu">⋮</div>
+                    </div>
+               
+            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="rightbar">
+        <div class="mb-3 text-center mt-4">
+            <a href="./index.html"><img src="./assets/sideorangeicon.png" alt="" class="orangeiconleft"></a>
+        </div>
+        <ul class="iconbar">
+            <!-- <li  class="activeliicon"> <a href="./second.html"> <img src="./assets/ficon1.png" alt=""></a></li> -->
+            <li class=" position-relative"><a href="./index.html" class="text-light"><i
+                        class="fa-solid fa-building"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">Client</p>
+                    </div>
+                </a></li>
+            <!-- <li><a href="./hotel.html"><i class="fa-solid fa-building"></i></a></li> -->
+            <!-- <li><a href="./bar.html"> <img src="./assets/bar-counter.png" alt=""></a></li> -->
+            <!-- <li><a href="./visa.html"><img src="./assets/visa.png" alt=""></a></li> -->
+            <!-- <li><a href="./shield.html"><img src="./assets/shield.png" alt=""></a></li> -->
+            <li class="position-relative "> <a href="./project.html" class="text-light"><i
+                        class="fa-solid fa-diagram-project"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing">Project</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./QcTeam.html" class="text-light"><i
+                        class="fa-solid fa-address-book"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing">Contact</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./setting.html" class="text-light"><i class="fa-solid fa-gear"></i>
+
+                    <div class="tabledivs">
+                        <p class="labelboxing">Setting</p>
+                    </div>
+                </a></li>
+            <li class="position-relative "><a href="./formlist.html" class="text-light"><i
+                        class="fa-solid fa-align-justify"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">MasterList</p>
+                    </div>
+                </a></li>
+            <li class="position-relative">
+                <i class="fa-solid fa-info  text-light">
+                    <div class="tabledivs">
+                        <select class="labelboxing " onchange="movetopage(this)">
+                            <option value="0">Flight </option>
+                            <option value="1" class="">Ticket</option>
+                        </select>
+                    </div>
+                </i>
+            </li>
+
+            <!-- <li class="position-relative tableavtive">
+               
+
+                <a href="./projectProfile.html" class="text-light"> <i class="fa-solid fa-id-badge"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">PP</p>
+                    </div>
+                </a>
+
+            </li> -->
+
+
+            <li class="position-relative">
+               
+
+                     <i class="fa-solid fa-list-check text-light"></i>
+                    <div class="mainlistProject">
+                        <div class="">
+                            <p class="listProject mb-2">Hotel
+                                
+                            </p>
+
+                            <div class="innerlisting ms-4">
+                                <p class="listProject mb-1">Hotel1 </p>
+                                <p class="listProject mb-1">Hotel2 </p>
+                          </div>
+                        </div>
+                        <div>
+                            <p class="listProject ">Visa</p>
+                            <div class="innerlisting ms-4">
+                                <p class="listProject mb-1">Visa1 </p>
+                                <p class="listProject mb-1">visa2 </p>
+                          </div>
+                        </div>
+                       
+                    </div>
+                
+
+            </li>
+
+
+            <li class="position-relative">
+               
+
+                <a href="./projectPro.html" class="text-light"> <i class="fa-solid fa-microchip"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">Process</p>
+                    </div>
+                </a>
+
+            </li>
+
+           
+      
+
+        </ul>
+    </div>
+    <!-- Button trigger modal -->
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon1">@</span>
+                        <input type="text" class="form-control" placeholder="Username" aria-label="Username"
+                            aria-describedby="basic-addon1">
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Recipient's username"
+                            aria-label="Recipient's username" aria-describedby="basic-addon2">
+                        <span class="input-group-text" id="basic-addon2">@example.com</span>
+                    </div>
+
+                    <label for="basic-url" class="form-label">Your vanity URL</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon3">https://example.com/users/</span>
+                        <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3">
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">$</span>
+                        <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)">
+                        <span class="input-group-text">.00</span>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Username" aria-label="Username">
+                        <span class="input-group-text">@</span>
+                        <input type="text" class="form-control" placeholder="Server" aria-label="Server">
+                    </div>
+
+                    <div class="input-group">
+                        <span class="input-group-text">With textarea</span>
+                        <textarea class="form-control" aria-label="With textarea"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel1">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="row g-3">
+                        <div class="col-md-12">
+                            <label for="inputEmail4" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="inputEmail4">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="inputAddress" class="form-label">Address</label>
+                            <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St">
+                        </div>
+                        <div class="col-12">
+                            <label for="inputAddress2" class="form-label">Address 2</label>
+                            <input type="text" class="form-control" id="inputAddress2"
+                                placeholder="Apartment, studio, or floor">
+                        </div>
+
+
+
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="gridCheck">
+                                <label class="form-check-label" for="gridCheck">
+                                    Check me out
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Sign in</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="formaddcompany" id="formaddcompany">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 p-4">
+            <h5 class="mb-0">Add company</h5>
+
+            <div>
+                <div>
+                    <p class="mb-0 customizefields">customize fields</p>
+                </div>
+
+
+
+            </div>
+
+
+            <div onclick="closeme()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="crosss"
+                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                    <path
+                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                </svg>
+            </div>
+
+
+        </div>
+
+        <div class="basicinfo">
+            <p class="mb-0"> BASIC INFOMATION</p>
+
+        </div>
+
+        <div class="px-3 forminputs">
+            <div class="mb-2">
+                <label for="name" class="mb-2">name</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">website</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">phone </label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">sales owner</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">industry type</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">business type</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+        </div>
+
+        <div class="saveclearbutton">
+            <button class="cl">
+                cancel
+            </button>
+
+            <button class="sv">
+                save
+            </button>
+        </div>
+    </div>
+
+
+<!-- dots popup -->
+
+<div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="shareModalLabel">Send the link for "Front end Developer"</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-muted">You'll send an email with the link from below</p>
+                        <input type="email" class="form-control" value="saurav.specscart@gmail.com" aria-label="Email">
+                        <textarea class="form-control" rows="3" placeholder="Message"></textarea>
+                        <div class="general-access mt-3">
+                            <div class="access-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-link-45deg" viewBox="0 0 16 16">
+                                    <path d="M4.715 6.542a3 3 0 0 1 4.243-4.243l.708.707a.5.5 0 0 1-.708.708l-.707-.707a2 2 0 1 0-2.828 2.828l.707.707a.5.5 0 0 1-.707.707l-.707-.707z"/>
+                                    <path d="M7.293 7.707a1 1 0 0 1 1.414 0l.707.707a1 1 0 0 1 0 1.414l-2 2a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 0 1 0-1.414l2-2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="mb-0">Anyone with the link</p>
+                                <p class="text-muted mb-0">Anyone on the internet with the link can view</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <a href="#" class="me-auto">Ask to share</a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+  
+
+
+    <script>
+        function closeme() {
+
+            document.getElementById("formaddcompany").style.display = "none"
+        }
+
+    </script>
+
+
+    <script>
+        function openme() {
+
+            document.getElementById("formaddcompany").style.display = "block"
+        }
+
+
+
+        function tabon(e) {
+            for (let index = 0; index < document.getElementsByClassName("tabb").length; index++) {
+                document.getElementsByClassName("tabb")[index].classList.remove("tabmy")
+
+            }
+
+            e.classList.add("tabmy")
+        }
+    </script>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+
+
+
+    </script>
+
+
+
+
+
+
+
+
+</body>
+
+</html>

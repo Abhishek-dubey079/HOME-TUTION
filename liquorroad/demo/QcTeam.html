@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <section class="sectionbackground ">
+                <div class="ms-4 p-2">
+                       <h6 class="mb-0">CONTACTS</h6>
+                </div>
+        <div>
+                <!-- <div class="p-4 d-flex ">
+                    <div class="d-flex align-items-center ">
+                        <div class="userbox">           
+                            <img src="./assets/greendownarrow.png" width="15" alt="">
+                        </div>
+                            <div class="bg-white whiteuser">
+                                <p class="mb-0 ms-2">Import Users</p>
+                            </div>
+                         
+                    </div>
+                    <div class="d-flex align-items-center ms-3">
+                        <div class="userbox1">           
+                            <img src="./assets/glob.png" width="20" alt="">
+                        </div>
+                            <div class="bg-white whiteuser">
+                                <p class="mb-0 ms-2">Bring in website leads </p>
+                            </div>
+                         
+                    </div>
+                    <div class="d-flex align-items-center ms-3">
+                        <div class="userbox2">           
+                            <img src="./assets/purplehuman.png" width="15" alt="">
+                        </div>
+                            <div class="bg-white whiteuser">
+                                <p class="mb-0 ms-2">Invite your team</p>
+                            </div>
+                         
+                    </div>
+                    <div class="d-flex align-items-center ms-3">
+                        <div class="userbox3">           
+                            <img src="./assets/orange.png" width="15" alt="">
+                        </div>
+                            <div class="bg-white whiteuser">
+                                <p class="mb-0 ms-2">Route leads to your team</p>
+                            </div>
+                         
+                    </div>
+                    <div class="d-flex align-items-center ms-3">
+                        <div class="userbox4 ">           
+                            <img src="./assets/arrowkey.png" width="15" alt="">
+                        </div>
+                            <div class="bg-white whiteuser">
+                                <p class="mb-0 ms-2">Create User</p>
+                            </div>
+                         
+                    </div>
+                    
+                </div> -->
+
+
+            <div class=" bg-white pt-5 px-4 d-flex justify-content-between">
+                <!-- <div class="d-flex align-items-center">
+                    <div class="tabb tabmy" onclick="tabon(this)">
+                        <p class="mb-0 fontapex">My companies</p>
+                    </div>
+                    <div class="tabb mx-4 " onclick="tabon(this)">
+                        <p class="mb-0 fontapex">All companies</p>
+                    </div>
+                    <div class="tabb" onclick="tabon(this)">
+                        <p class="mb-0 fontapex">My territory campa..</p>
+                    </div>
+                </div> -->
+                <div class="d-flex align-items-center justify-content-end w-100">
+                    <!-- <div class="pb-2">
+                        <div class="border d-flex align-items-center ms-3">
+                            <div class="py-2 px-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="downlineaarow"
+                                    viewBox="0 0 576 512">
+                                    <path
+                                        d="M151.6 469.6C145.5 476.2 137 480 128 480s-17.5-3.8-23.6-10.4l-88-96c-11.9-13-11.1-33.3 2-45.2s33.3-11.1 45.2 2L96 365.7 96 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 301.7 32.4-35.4c11.9-13 32.2-13.9 45.2-2s13.9 32.2 2 45.2l-88 96zM320 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-160 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L320 96z" />
+                                </svg>
+                                <span class="fontprice">Columns</span>
+                            </div>
+    
+                            <div class="ms-2 border-start p-2 h-100 d-flex align-items-center justify-content-center">
+                                <img src="./assets/downarrow.png" class="arrowdownpick" alt="">
+                            </div>
+    
+    
+    
+    
+                        </div>
+                    </div> -->
+
+                    <!-- <div class="pb-2">
+                        <div class="border d-flex align-items-center ms-3">
+                            <div class="py-2 px-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="downlineaarow"
+                                    viewBox="0 0 576 512">
+                                    <path
+                                        d="M151.6 469.6C145.5 476.2 137 480 128 480s-17.5-3.8-23.6-10.4l-88-96c-11.9-13-11.1-33.3 2-45.2s33.3-11.1 45.2 2L96 365.7 96 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 301.7 32.4-35.4c11.9-13 32.2-13.9 45.2-2s13.9 32.2 2 45.2l-88 96zM320 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-160 0zm0-128c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L320 96z" />
+                                </svg>
+                                <span class="fontprice">Form</span>
+                            </div>
+    
+                            <div class="ms-2 border-start p-2 h-100 d-flex align-items-center justify-content-center">
+                                <img src="./assets/downarrow.png" class="arrowdownpick" alt="">
+                            </div>
+    
+    
+    
+    
+                        </div>
+                    </div> -->
+                   
+                    <div class="pb-2 position-relative">
+                        <img src="./assets/adjust.png" class="customtableicon" alt="">
+                        <span class="fontprice" onclick="opencutomtable()">Customize table</span>
+                        <div class="cutomizetable ">
+
+
+                            <div class="cutomizetableinner">
+                                <div class="d-flex align-items-center justify-content-between movestrip">
+                                    <div>
+                                        <input type="checkbox">
+                                    <label for="" class="font12 ps-2 font500 ">Name</label>
+                                    </div>
+                                    
+                                    <input type="text" value="1" class="positionadjust text-center ms-3">
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center movestrip">
+                                    <div>
+                                        <input type="checkbox">
+                                        <label for="" class="font12 ps-2 font500">Phone</label>
+                                    </div>
+                                  
+                                    <input type="text" value="2" class="positionadjust text-center ms-3">
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between movestrip">
+                                    <div>
+                                        <input type="checkbox">
+                                        <label for="" class="font12 ps-2 font500">Email ID</label>
+                                    </div>
+                                   
+                                    <input type="text" value="3" class="positionadjust ms-3 text-center">
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between movestrip">
+                                    <div class="justify-content-between">
+                                        <input type="checkbox">
+                                    <label for="" class="font12 ps-2 font500">Number of RFQ</label>
+                                    </div>
+                                    
+                                    <input type="text" value="4" class="positionadjust ms-3 text-center">
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between movestrip">
+                                    <div> 
+                                        <input type="checkbox">
+                                        <label for="" class="font12 ps-2 font500">Number Projects</label>
+                                    </div>
+                                   
+                                    <input type="text" value="5" class="positionadjust ms-3 text-center">
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center movestrip">
+                                    <div>   
+                                        <input type="checkbox">
+                                        <label for="" class="font12 ps-2 font500">Total Travellers Number</label>
+                                    </div>
+                                  
+                                    <input type="text" value="6" class="positionadjust ms-3 text-center">
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between movestrip">
+                                    <div>
+                                        <input type="checkbox">
+                                        <label for="" class="font12 ps-2 font500"> Total Travellers Data Numb</label>
+                                    </div>
+                                  
+                                    <input type="text" value="7" class="positionadjust ms-3 text-center">
+                                </div>
+
+                                <div class="d-flex align-items-center movestrip justify-content-between">
+                                    <div>   
+                                        <input type="checkbox">
+                                        <label for="" class="font12 ps-2 font500"> Relationship Manager</label>
+                                    </div>
+                                   
+                                    <input type="text" value="8" class="positionadjust ms-3 text-center">
+                                </div>
+
+
+
+                            </div>
+
+                            <div class="buttontoaction">
+                                <button type="button" class="btn btn-primary">Save</button>
+                                <button type="button" class="btn btn-secondary"
+                                    onclick="Closecutomtable()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pb-2"  onclick="openme()">
+                        <button class="p-2 addbutton greenbutton d-flex align-items-center">
+                           <!-- <img src="./assets/doengreenarrow.png" width="15" alt=""> -->
+                           Add Contact
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="p-3">
+                <div class="px-2 mb-2 d-flex align-items-center">
+                    <div class="d-flex align-items-center border boxtable justify-content-between ">
+                        <div>
+                            <img src="./assets/tableicon.png" class="tabicon" alt="">
+                            <span class="px-2 fontprice">Table</span>
+                        </div>
+                      
+                        <img src="./assets/downarrow.png" class="tbicon" alt="">
+                    </div>
+                    <div class="text-center">
+                        <img src="./assets/updown.png" class="arrowdown" alt="">
+                    </div>
+
+                    <div class="text-center d-flex align-items-center bulkbox justify-content-center">
+                        <img src="./assets/plate.png" class="arrowdown me-1" alt="">
+                        <span class="fontprice">Bulk Action</span>
+                    </div>
+
+
+                    <div class="text-center d-flex align-items-center bulkbox justify-content-center">
+                        <img src="./assets/filter.png" class="arrowdown me-1" alt="">
+                        <span class="fontprice">Filter by</span>
+                    </div>
+                </div>
+                <div class=" d-flex  maintablediv">
+                    <div>
+                        <ul class="stickyone">
+                            <!-- <li class="">Name</li>
+                            <li>JIn
+            
+            
+                            </li>
+                            <li>Poul</li>
+                            <li>Goku</li>
+                            <li>Vageta</li>
+                            <li>CJ</li>
+                            <li>IronMan</li>
+                            <li>Shinchan</li>
+                            <li>Captain</li> -->
+                            <li>select</li>
+                            <li><input type="checkbox"></li>
+                            <li><input type="checkbox"></li>
+                            <li><input type="checkbox"></li>
+                            <li><input type="checkbox"></li>
+                            <li><input type="checkbox"></li>
+                            <li><input type="checkbox"></li>
+                           
+            
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="stickyone">
+                           
+                            <li>UNIQUE ID</li>
+                            <li>1888888888888888889</li>
+                            <li>2888888888888888889</li>
+                            <li>3888888888888888889</li>
+                            <li>4888888888888888889</li>
+                            <li>5888888888888888889</li>
+                            <li>6888888888888888889</li>
+                           
+            
+                        </ul>
+                    </div>
+                    <div class="overflow-auto  tablewrapper">
+                      
+                        <table class="table-container  tab">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact Type</th>
+                                    <th>Profile</th>
+                                    <th class="position-relative">Contact Number
+                                    </th>
+                                    <th>Additional Number</th>
+                                    <th>Email</th>
+                                    
+            
+                                </tr>
+            
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex justify-content-between position-relative">  
+                                         JIn  
+                                    
+                                       
+                                             
+                                    </div>
+                                    </td>
+                                    <td >
+                                        <div class="d-flex justify-content-between position-relative">
+                                            J7049 
+                                           
+                                        </div>
+                                    </td>
+                                   
+                                    <td >
+                                        <div class="d-flex justify-content-between  position-relative">
+                                            (91) 932-1926694 
+                                           
+                                        </div>
+                                       
+                                    </td>
+            
+                                    <td >
+                                        <div class="d-flex justify-content-between  position-relative">
+                                            8860223122  
+
+
+                                            <i class="fa-solid fa-ellipsis-vertical threedots"></i> 
+                                            <div class="infotooltip">
+                                                <span>
+                                                    <i class="fa-solid fa-user"></i>
+                                                    <i class="fa-solid fa-phone mx-2"></i>
+                                                    <i class="fa-solid fa-envelope me-2"></i>
+                                                    <i class="fa-solid fa-comment"></i>
+                                                </span>
+                                            </div>
+            
+                                           
+                                        </div>
+            
+                                    </td>
+                                    <td >
+                                        <div class="d-flex justify-content-between position-relative">
+                                            (+91) 910-6866835 
+
+                                            <i class="fa-solid fa-ellipsis-vertical threedots"></i> 
+                                            <div class="infotooltip">
+                                                <span>
+                                                    <i class="fa-solid fa-user"></i>
+                                                    <i class="fa-solid fa-phone mx-2"></i>
+                                                    <i class="fa-solid fa-envelope me-2"></i>
+                                                    <i class="fa-solid fa-comment"></i>
+                                                </span>
+                                            </div>
+            
+            
+                                           
+                                        </div>
+                                        
+                                    </td>
+            
+            
+                                    <td>juhi.bhavsar@hdfcbank.com</td>
+                                    
+                                    
+                                </tr>
+                                <tr>
+                                    <td>JIn</td>
+                                    <td>S18216</td>
+                                    <td>(91) 932-1926694</td>
+                                    <td>(91) 887-9262783</td>
+                                    <td>surendrak.verma@hdfcbank.com</td>
+                                    <td>verma.surendra1983@gmail.com</td>
+                                </tr>
+                                <tr>
+                                    <td>JIn</td>
+                                    <td>R17817</td>
+                                    <td>638-0742686</td>
+                                    <td>(+91) 996-2630690</td>
+                                    <td>rokesh.cs@hdfcbank.com</td>
+                                    <td>rokesh.c@gmail.com</td>
+                                </tr>
+                                <tr>
+                                    <td>JIn</td>
+                                    <td>S54448</td>
+                                    <td>(91) 945-0749073</td>
+                                    <td>(91) 752-4017004</td>
+                                    <td>SAMAR.HUSAINI@HDFCBANK.COM</td>
+                                    <td>SAMARHUSAINI786@GMAIL.COM</td>
+                                </tr>
+                                <tr>
+                                    <td>JIn</td>
+                                    <td>A23654</td>
+                                    <td>(91) 740-0499346</td>
+                                    <td>(+91) 740-0499346</td>
+                                    <td>Amol.thakur@hdfcbank.com</td>
+                                    <td>Amolshardul3@gmail.com</td>
+                                </tr>
+                                <tr>
+                                    <td>JIn</td>
+                                    <td>U2083</td>
+                                    <td>(91) 969-2969793</td>
+                                    <td>(91) 865-8930055</td>
+                                    <td>uttam.pati@hdfcbank.com</td>
+                                   
+                                </tr>
+                               
+                            </tbody>
+                        </table>
+                   
+                    </div>
+            
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <div class="rightbar">
+        <div class="mb-3 text-center mt-4">
+            <a href="./index.html"><img src="./assets/sideorangeicon.png" alt="" class="orangeiconleft"></a>
+        </div>
+        <ul class="iconbar">
+            <!-- <li  class="activeliicon"> <a href="./second.html"> <img src="./assets/ficon1.png" alt=""></a></li> -->
+            <li class=" position-relative"><a href="./index.html" class="text-light"><i
+                        class="fa-solid fa-building"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">Client</p>
+                    </div>
+                </a></li>
+            <!-- <li><a href="./hotel.html"><i class="fa-solid fa-building"></i></a></li> -->
+            <!-- <li><a href="./bar.html"> <img src="./assets/bar-counter.png" alt=""></a></li> -->
+            <!-- <li><a href="./visa.html"><img src="./assets/visa.png" alt=""></a></li> -->
+            <!-- <li><a href="./shield.html"><img src="./assets/shield.png" alt=""></a></li> -->
+            <li class="position-relative "> <a href="./project.html" class="text-light"><i
+                        class="fa-solid fa-diagram-project"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing">Project</p>
+                    </div>
+                </a></li>
+            <li class="position-relative tableavtive"><a href="./QcTeam.html" class="text-light"><i
+                        class="fa-solid fa-address-book"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing">Contact</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./setting.html" class="text-light"><i class="fa-solid fa-gear"></i>
+
+                    <div class="tabledivs">
+                        <p class="labelboxing">Setting</p>
+                    </div>
+                </a></li>
+            <li class="position-relative"><a href="./formlist.html" class="text-light"><i
+                        class="fa-solid fa-align-justify"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">MasterList</p>
+                    </div>
+                </a></li>
+            <li class="position-relative">
+                <i class="fa-solid fa-info  text-light">
+                    <div class="tabledivs">
+                        <select class="labelboxing " onchange="movetopage(this)">
+                            <option value="0">Flight </option>
+                            <option value="1" class="">Ticket</option>
+                        </select>
+                    </div>
+                </i>
+            </li>
+
+            <li class="position-relative">
+               
+
+                <a href="./projectProfile.html" class="text-light"> <i class="fa-solid fa-id-badge"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">PP</p>
+                    </div>
+                </a>
+
+            </li>
+
+
+            <li class="position-relative">
+               
+
+                     <i class="fa-solid fa-list-check text-light"></i>
+                    <div class="mainlistProject">
+                        <div class="">
+                            <p class="listProject mb-2">Hotel
+                                
+                            </p>
+
+                            <div class="innerlisting ms-4">
+                                <p class="listProject mb-1">Hotel1 </p>
+                                <p class="listProject mb-1">Hotel2 </p>
+                          </div>
+                        </div>
+                        <div>
+                            <p class="listProject ">Visa</p>
+                            <div class="innerlisting ms-4">
+                                <p class="listProject mb-1">Visa1 </p>
+                                <p class="listProject mb-1">visa2 </p>
+                          </div>
+                        </div>
+                       
+                    </div>
+                
+
+            </li>
+
+
+            <li class="position-relative">
+               
+
+                <a href="./projectPro.html" class="text-light"> <i class="fa-solid fa-microchip"></i>
+                    <div class="tabledivs">
+                        <p class="labelboxing ">Process</p>
+                    </div>
+                </a>
+
+            </li>
+
+           
+      
+
+        </ul>
+    </div>
+
+
+    <div class="formaddcompany" id="formaddcompany" >
+
+        <div class="d-flex justify-content-between align-items-center mb-3 p-4">
+             <h5 class="mb-0">Add Contacts</h5>
+
+             <div>
+                 <div>
+                    <p class="mb-0 customizefields">customize fields</p>
+                 </div>
+
+
+                 
+             </div>
+
+
+             <div onclick="closeme()">
+                <svg xmlns="http://www.w3.org/2000/svg"  class="crosss" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>
+             </div>
+
+            
+        </div>
+
+        <div class="basicinfo">
+            <p class="mb-0"> BASIC INFOMATION</p>
+                 
+        </div>
+
+        <div class="px-3 forminputs">
+            <div class="mb-2">
+                <label for="name" class="mb-2">Title</label>
+                <br>
+                <select class="form-select font12" aria-label="Default select example">
+                    <option selected>Select</option>
+                    <option value="1">Mr</option>
+                    <option value="2">Ms</option>
+                    <!-- <option value="3">Three</option> -->
+                  </select>
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">Name</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">Contact Type</label>
+                <br>
+                <select class="form-select font12" aria-label="Default select example" onchange="gettheselectone(this)">
+                    <option selected>Select</option>
+                    <option value="0">Client</option>
+                    <option value="1">Vendor</option>
+                    <option value="2">Employee</option>
+                    <option value="3">Freelancer</option>
+                    <!-- <option value="3">Three</option> -->
+                  </select>
+            </div>
+
+            <div class="mb-2 bbox" id="comindi" >
+                <label for="" class="mb-2">Company / Individual</label>
+                <br>
+                <input type="text" name="" id="" onclick="showindivi()" >
+
+                <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div>
+            </div>
+            <div class="mb-2 bbox" id="comindi1">
+                <label for="" class="mb-2">Add Vendor</label>
+                <br>
+                <input type="text" name="" id="" onclick="showindivi()" >
+
+                <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div>
+            </div>
+            <div class="mb-2 bbox" id="comindi2">
+                <label for="" class="mb-2">add Employee</label>
+                <br>
+                <input type="text" name="" id="" onclick="showindivi()" >
+
+                <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div>
+            </div> 
+
+            <div class="mb-2 " >
+                <label for="" class="mb-2">Profile</label>
+                <br>
+                <input type="text" name="" id="" onclick="showindivi()" >
+
+                <!-- <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div> -->
+            </div>
+            <div class="mb-2 " >
+                <label for="" class="mb-2">Contact Number</label>
+                <br>
+                <input type="Number" name="" max="10" id="" onclick="showindivi()" placeholder="Enter a 10 digit Number">
+
+                <!-- <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div> -->
+            </div>
+            <div class="mb-2 " >
+                <label for="" class="mb-2">Additional Number</label>
+                <br>
+                <input type="number" max="10" name="" id="" onclick="showindivi()" placeholder="Enter a 10 digit Number">
+
+                <!-- <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div> -->
+            </div>
+          
+            <div class="mb-2 " >
+                <label for="" class="mb-2">Email</label>
+                <br>
+                <input type="email" name=""  id="" onclick="showindivi()" >
+
+                <!-- <div class="indivicom" id="addtext">
+                        <div class="">
+                                <p class="font12 mb-0 " ><span class="text-primary" onclick="addCompany()">Add - Company / Individual</span></p>
+                        </div>
+                </div> -->
+            </div>
+
+           
+        </div>
+
+        <div class="saveclearbutton">
+            <button class="cl">
+                cancel
+            </button>
+
+            <button class="sv">
+                save
+            </button>
+        </div>
+    </div>
+
+    <div class="formaddcompany" id="formaddcompany2" >
+
+        <div class="d-flex justify-content-between align-items-center mb-3 p-4">
+             <h5 class="mb-0">Add company</h5>
+
+             <div>
+                 <div>
+                    <p class="mb-0 customizefields">customize fields</p>
+                 </div>
+
+
+                 
+             </div>
+
+
+             <div onclick="closeme()">
+                <svg xmlns="http://www.w3.org/2000/svg"  class="crosss" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>
+             </div>
+
+            
+        </div>
+
+        <div class="basicinfo">
+            <p class="mb-0"> BASIC INFOMATION</p>
+                 
+        </div>
+
+        <div class="px-3 forminputs">
+            <div class="mb-2">
+                <label for="name" class="mb-2">Company or Client Name</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">Client Type</label>
+                <br>
+                <select class="form-select font12" aria-label="Default select example">
+                    <option selected>Open this select menu</option>
+                    <option value="1">Company</option>
+                    <option value="2">Individual</option>
+                   
+                  </select>
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">Website </label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">Phone	</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">Relation Ship Manager</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">Industry Type</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">Address</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">CIN</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">GST</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">Sate</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+        </div>
+
+        <div class="saveclearbutton">
+            <button class="cl">
+                cancel
+            </button>
+
+            <button class="sv">
+                save
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.bootstrap5.js"></script>
+    <script src="./js/index.js"></script>
+   
+
+    </script>
+
+    <script>
+        function closeme(){
+   
+    document.getElementById("formaddcompany").style.display ="none"
+     document.getElementById("formaddcompany2").style.display ="none"
+}
+
+    </script>
+
+
+<script>
+    function openme(){
+
+document.getElementById("formaddcompany").style.display ="block"
+}
+
+
+
+    function tabon(e){
+        for (let index = 0; index < document.getElementsByClassName("tabb").length; index++) {
+            document.getElementsByClassName("tabb")[index].classList.remove("tabmy")
+            
+        }
+        
+        e.classList.add("tabmy")
+    }
+</script>
+
+<script>
+      function showindivi(){
+        document.getElementById("addtext").style.display ="block" 
+      }
+</script>
+
+
+<script>
+       function addCompany(){
+          document.getElementById("formaddcompany2").style.display ="block"
+       }
+
+
+
+       function gettheselectone(val){
+        for (let index = 0; index < document.getElementsByClassName("bbox").length; index++) {
+           document.getElementsByClassName("bbox")[index].style.display="none"
+            
+        }
+       
+        if(val.value ==="0"){
+            document.getElementById("comindi").style.display ="block"
+
+        }
+        if(val.value ==="1"){
+            document.getElementById("comindi1").style.display ="block"
+        }
+        if(val.value ==="2"){
+            document.getElementById("comindi2").style.display ="block"
+        }
+        if(val.value ==="3"){
+            document.getElementById("comindi3").style.display ="block"
+        }
+        
+           
+       }
+
+       function opencutomtable() {
+            document.getElementsByClassName("cutomizetable")[0].style.height = "300px"
+            document.getElementsByClassName("cutomizetable")[0].style.opacity = "1"
+        }
+
+        function Closecutomtable() {
+            document.getElementsByClassName("cutomizetable")[0].style.height = "0"
+            document.getElementsByClassName("cutomizetable")[0].style.opacity = "0"
+        }
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jotform Submission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .containers {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #e6f4ff;
+            padding: 15px;
+            box-shadow: 0 2px 5px #ccc;
+            overflow-y: auto;
+        }
+        .sidebar h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            font-size: 13px;
+        }
+        .sidebar ul li:hover {
+            background-color: #d1eaff;
+        }
+        .sidebar ul li .name {
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #333;
+        }
+        .sidebar ul li .date {
+            font-size: 0.8em;
+            color: #555;
+        }
+        .sidebar ul li i {
+            color: #1a73e8;
+            margin-right: 8px;
+            font-size: 1em;
+        }
+        .content {
+            flex-grow: 1;
+            background-color: #fff;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .content h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+        .content .details {
+            margin-top: 15px;
+        }
+        .content .details p {
+            font-size: 1em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .content .details p strong {
+            color: #1a73e8;
+        }
+        .content .details span {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="#">Demo</a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item">
+                    <a class="nav-link " aria-current="page" href="#">Archive</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#">Trash</a>
+                  </li>
+                  <!-- <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Dropdown
+                    </a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#">Action</a></li>
+                      <li><a class="dropdown-item" href="#">Another action</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul> -->
+                  </li>
+                  <!-- <li class="nav-item">
+                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                  </li> -->
+                </ul>
+                <form class="d-flex" role="search">
+                  <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                </form>
+              </div>
+            </div>
+          </nav>
+    </div>
+
+<div class="containers px-4">
+    <div class="sidebar">
+        <h3>Inbox</h3>
+        <ul>
+            <li>
+                <div class="name">
+                    <i class="fa fa-user"></i>
+                    JUHEE HARESHKUMAR 
+                </div>
+                <div class="date">Jul 17</div>
+            </li>
+            <li>
+                <div class="name">
+                    <i class="fa fa-user"></i>
+                    Surendra Kumar Verma
+                </div>
+                <div class="date">Jul 15</div>
+            </li>
+            <li>
+                <div class="name">
+                    <i class="fa fa-user"></i>
+                    ROKESH CHELLABABU 
+                </div>
+                <div class="date">Jul 10</div>
+            </li>
+            <li>
+                <div class="name">
+                    <i class="fa fa-user"></i>
+                    SAMAR BANO HUSAINI
+                </div>
+                <div class="date">Jul 03</div>
+            </li>
+            <li>
+                <div class="name">
+                    <i class="fa fa-user"></i>
+                    AMOL THAKUR
+                </div>
+                <div class="date">Jul 02</div>
+            </li>
+        </ul>
+    </div>
+    <div class="content p-5">
+        <h2>JUHEE HARESHKUMAR BHAVSAR</h2>
+        <div class="details">
+            <p><strong>Submission Date:</strong> <span>Jul 17, 2024 12:43 AM</span></p>
+            <p><strong>Employee ID:</strong> <span>J7049</span></p>
+            <p><strong>Mobile Number (Preferably WhatsApp number):</strong> <span>(+91) 910-6866835</span></p>
+            <p><strong>HDFC Bank Email Id:</strong> <span>juhi.bhavsar@hdfcbank.com</span></p>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.0.7/js/dataTables.bootstrap5.js"></script>
+</body>
+</html>

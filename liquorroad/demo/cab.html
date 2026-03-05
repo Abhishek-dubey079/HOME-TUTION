@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <section class="sectionbackground ">
+        <div>   
+            <h6 class="p-3 px-3 mb-0 ms-4">Taxi management</h6>
+            <div class=" bg-white pt-5 px-4 d-flex justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="tabb tabmy" onclick="tabon(this,1)">
+                        <p class="mb-0 fontapex">My companies</p>
+                    </div>
+                    <div class="tabb mx-4 " onclick="tabon(this,2)">
+                        <p class="mb-0 fontapex">All companies</p>
+                    </div>
+                   
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="pb-2 position-relative">
+                        <img src="./assets/adjust.png" class="customtableicon" alt="" >
+                        <span class="fontprice" onclick="opencutomtable()">Customize table</span>
+                         <div class="cutomizetable ">
+
+                     
+                        <div class="cutomizetableinner">
+                            <div class="d-flex align-items-center movestrip">
+                                <input type="checkbox">
+                                <label for="" class="font12 ps-2 font500">Name</label>
+                            </div>
+                            
+                            <div class="d-flex align-items-center movestrip">
+                                <input type="checkbox">
+                                <label for="" class="font12 ps-2 font500">Related User</label>
+                            </div>  
+
+                            <div class="d-flex align-items-center movestrip">
+                                <input type="checkbox">
+                                <label for="" class="font12 ps-2 font500">website</label>
+                            </div>
+                            
+                            <div class="d-flex align-items-center movestrip">
+                                <input type="checkbox">
+                                <label for="" class="font12 ps-2 font500">Open Contracts a...</label>
+                            </div>  
+                            <div class="d-flex align-items-center movestrip">
+                                <input type="checkbox">
+                                <label for="" class="font12 ps-2 font500">sales Owner</label>
+                            </div>  
+
+
+                        </div>
+
+                            <div class="buttontoaction">
+                                <button type="button" class="btn btn-primary">Save</button>
+                                <button type="button" class="btn btn-secondary" onclick="Closecutomtable()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                   
+
+                    <div class="pb-2"  onclick="openme()">
+                        <button class="p-2 addbutton d-flex align-items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="downlineaarow me-1"
+                                viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                <path
+                                    d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM232 344l0-64-64 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l64 0 0-64c0-13.3 10.7-24 24-24s24 10.7 24 24l0 64 64 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-64 0 0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24z" />
+                            </svg>
+                            Add Texi
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="p-3 alltabscom activecom" id="com1">
+                <div class="px-2 mb-2 d-flex align-items-center">
+                    <div class="d-flex align-items-center border boxtable justify-content-between ">
+                        <div>
+                            <img src="./assets/tableicon.png" class="tabicon" alt="">
+                            <span class="px-2 fontprice">Table1</span>
+                        </div>
+                      
+                        <img src="./assets/downarrow.png" class="tbicon" alt="">
+                    </div>
+                    <div class="text-center">
+                        <img src="./assets/updown.png" class="arrowdown" alt="">
+                    </div>
+
+                    <div class="text-center d-flex align-items-center bulkbox justify-content-center">
+                        <img src="./assets/plate.png" class="arrowdown me-1" alt="">
+                        <span class="fontprice">Bulk Action</span>
+                    </div>
+
+
+                    <div class="text-center d-flex align-items-center bulkbox justify-content-center">
+                        <img src="./assets/filter.png" class="arrowdown me-1" alt="">
+                        <span class="fontprice">Filter by</span>
+                    </div>
+                </div>
+                <table>
+                    <tr class="">
+                        <th class="cell1">
+                            <div class="bg-white p-2 mb-2 border-end">
+                                <div>
+                                    <label class="cutomcheck">
+                                        <input type="checkbox" checked="checked">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <div class="ms-5">
+
+                                        <span class="fontapex color">Name</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell2">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">Related User</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell3">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">website</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell4">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">Open Contracts a...</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell5">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">sales Owner</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell6">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">Next Activity</span>
+
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                                <div class="bg-white p-2  border-bottom posi">
+                                    <div class="d-flex align-items-center">
+                                        <div class="">
+                                            <label class="cutomcheck">
+                                                <input type="checkbox" checked="checked">
+                                                <span class="checkmark"></span>
+                                            </label>
+                                            <div class="ms-5 ">
+                                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                                <span class="fontapex  text-decoration-none">Apex IQ (sample)</span>
+                                                <img src="./assets/eye.png" class="iconmo" alt="">
+                                                <div class="viewcard">
+                                                    <ul class="list-unstyled text-dark">
+                                                        <li>
+                                                            Name : zyx
+                                                        </li>
+                                                        <li>
+                                                            email : ayx@gmail.com
+                                                        </li>
+
+                                                        <li>
+                                                             Number : xxxxxxxxxxx
+                                                        </li>
+                                                        <li>
+                                                            website : zyx.com
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+    
+    
+                                    </div>
+                                </div>
+                            </a>
+                           
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                </table>
+            </div>
+
+
+
+
+            <div class="p-3 alltabscom" id="com2">
+                <div class="px-2 mb-2 d-flex align-items-center">
+                    <div class="d-flex align-items-center border boxtable justify-content-between ">
+                        <div>
+                            <img src="./assets/tableicon.png" class="tabicon" alt="">
+                            <span class="px-2 fontprice">Table2</span>
+                        </div>
+                      
+                        <img src="./assets/downarrow.png" class="tbicon" alt="">
+                    </div>
+                    <div class="text-center">
+                        <img src="./assets/updown.png" class="arrowdown" alt="">
+                    </div>
+
+                    <div class="text-center d-flex align-items-center bulkbox justify-content-center">
+                        <img src="./assets/plate.png" class="arrowdown me-1" alt="">
+                        <span class="fontprice">Bulk Action</span>
+                    </div>
+
+
+                    <div class="text-center d-flex align-items-center bulkbox justify-content-center">
+                        <img src="./assets/filter.png" class="arrowdown me-1" alt="">
+                        <span class="fontprice">Filter by</span>
+                    </div>
+                </div>
+                <table>
+                    <tr class="">
+                        <th class="cell1">
+                            <div class="bg-white p-2 mb-2 border-end">
+                                <div>
+                                    <label class="cutomcheck">
+                                        <input type="checkbox" checked="checked">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                    <div class="ms-5">
+
+                                        <span class="fontapex color">Name</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell2">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">Related User</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell3">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">website</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell4">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">Open Contracts a...</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell5">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">sales Owner</span>
+
+                                </div>
+                            </div>
+                        </th>
+                        <th class="cell6">
+                            <div class="bg-white p-2 mb-2  border-end">
+                                <div>
+
+
+                                    <span class="fontapex color">Next Activity</span>
+
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                                <div class="bg-white p-2  border-bottom ">
+                                    <div class="d-flex align-items-center">
+                                        <div>
+                                            <label class="cutomcheck">
+                                                <input type="checkbox" checked="checked">
+                                                <span class="checkmark"></span>
+                                            </label>
+                                            <div class="ms-5">
+                                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                                <span class="fontapex  text-decoration-none">Apex IQ (sample)</span>
+                                            </div>
+                                        </div>
+    
+    
+                                    </div>
+                                </div>
+                            </a>
+                           
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="./second.html">
+                            <div class="bg-white p-2  border-bottom ">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <label class="cutomcheck">
+                                            <input type="checkbox" checked="checked">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <div class="ms-5">
+                                            <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                                            <span class="fontapex">Apex IQ (sample)</span>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-start border-end">
+                                <img src="./assets/profilename.png" class="profilenameimg" alt="">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end text-center">
+                                <p class="fontapex mb-1">apexiqsolutions.c</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2 border-bottom border-end">
+                                <p class="mb-0 fontprice">$0</p>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-1 border-bottom border-end">
+                                <div class="crownbox">
+                                    <img src="./assets/crown.png" class="crownimg" alt="">
+                                    <span class="caller">Caller6 HiWalk</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="bg-white p-2  border-bottom">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="widthplusicon"
+                                    viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                    <path
+                                        d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z" />
+                                </svg>
+                                <span class="fontgray ">Add task</span>
+                            </div>
+                        </td>
+
+                    </tr>
+                    
+                </table>
+            </div>
+
+
+
+           
+
+        </div>
+    </section>
+
+
+
+    <div class="rightbar">
+        <div class="mb-3 text-center mt-4">
+            <a href="./index.html"><img src="./assets/sideorangeicon.png" alt="" class="orangeiconleft"></a>
+        </div>
+            <ul class="iconbar">
+                    <!-- <li  class="activeliicon"> <a href="./second.html"> <img src="./assets/ficon1.png" alt=""></a></li> -->
+                    <li><a href="./hotel.html"><i class="fa-solid fa-building"></i></a></li>
+                    <li><a href="./bar.html"> <img src="./assets/bar-counter.png" alt=""></a></li>
+                    <li><a href="./visa.html"><img src="./assets/visa.png" alt=""></a></li>
+                    <li><a href="./shield.html"><img src="./assets/shield.png" alt=""></a></li>
+                    <li><a href="./project.html"><img src="./assets/ficon6.png" alt=""></a></li>
+                    <li><a href="./cab.html"><img src="./assets/taxi.png" alt=""></a></li>
+                    <li><a href="./user.html"><img src="./assets/user.png" alt=""></a></li>
+                    <li><a href="./plane.html"><img src="./assets/plane.png" alt=""></a></li>
+                    
+            </ul>
+    </div>
+
+    <div class="formaddcompany" id="formaddcompany" >
+
+        <div class="d-flex justify-content-between align-items-center mb-3 p-4">
+             <h5 class="mb-0">Add company</h5>
+
+             <div>
+                 <div>
+                    <p class="mb-0 customizefields">customize fields</p>
+                 </div>
+
+
+                 
+             </div>
+
+
+             <div onclick="closeme()">
+                <svg xmlns="http://www.w3.org/2000/svg"  class="crosss" viewBox="0 0 448 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>
+             </div>
+
+            
+        </div>
+
+        <div class="basicinfo">
+            <p class="mb-0"> BASIC INFOMATION</p>
+                 
+        </div>
+
+        <div class="px-3 forminputs">
+            <div class="mb-2">
+                <label for="name" class="mb-2">name</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">website</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+            <div class="mb-2">
+                <label for="" class="mb-2">phone </label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">sales owner</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">industry type</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+
+            <div class="mb-2">
+                <label for="" class="mb-2">business type</label>
+                <br>
+                <input type="text" name="" id="">
+            </div>
+        </div>
+
+        <div class="saveclearbutton">
+            <button class="cl">
+                cancel
+            </button>
+
+            <button class="sv">
+                save
+            </button>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <!-- <h5 class="modal-title" id="exampleModalLabel"></h5> -->
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label for="formFileLg" class="form-label">Upload File</label>
+                    <input class="form-control form-control-lg" id="formFileLg" type="file">
+                  </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.bootstrap5.js"></script>
+   
+
+    
+    <script>
+        function closeme(){
+   
+    document.getElementById("formaddcompany").style.display ="none"
+}
+
+    </script>
+
+<script>
+        function openme(){
+
+document.getElementById("formaddcompany").style.display ="block"
+}
+
+    function tabon(e,id){
+        for (let index = 0; index < document.getElementsByClassName("tabb").length; index++) {
+            document.getElementsByClassName("tabb")[index].classList.remove("tabmy")
+            document.getElementsByClassName("alltabscom")[index].classList.remove("activecom")
+            
+        }
+        e.classList.add("tabmy")
+        document.getElementById(`com${id}`).classList.add("activecom")
+    }
+</script>
+
+<script>
+    function opencutomtable(){
+        document.getElementsByClassName("cutomizetable")[0].style.height ="300px"
+        document.getElementsByClassName("cutomizetable")[0].style.opacity = "1"
+    }
+
+    function Closecutomtable(){
+        document.getElementsByClassName("cutomizetable")[0].style.height ="0"
+        document.getElementsByClassName("cutomizetable")[0].style.opacity = "0"
+    }
+</script>
+
+
+
+</body>
+
+</html>

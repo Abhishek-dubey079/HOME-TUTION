@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.7/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Document</title>
+</head>
+<style>
+    .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .folder-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #5ac8fa;
+            border-radius: 4px;
+        }
+
+        .text-container {
+            flex: 1;
+            margin-left: 12px;
+        }
+
+        .text-container h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .text-container span {
+            font-size: 14px;
+            color: gray;
+        }
+
+        .ab-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .ab-icons div {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ab-icons .icon-a {
+            background-color: #a4c8ff;
+        }
+
+        .ab-icons .icon-b {
+            background-color: #2854b8;
+            margin-left: -6px;
+        }
+
+        .winputw{
+            width: 100%;
+            opacity: 0;
+            position: absolute;
+            height: 100%;
+        }
+
+</style>
+
+<body>
+
+
+        <section class="sectionbackground ps-4 py-0">
+            <div>
+                <div class="d-flex justify-content-end bg-white p-3 mediatabs ">
+                    <div class="memebrs d-flex align-items-center">
+                        <img src="./assets/email.png" width="10" alt="">
+                        <p class="mb-0 ms-2">Email</p>
+                       
+                    </div>
+                    <div class="memebrs d-flex align-items-center">
+                        <img src="./assets/call.png" width="15" alt="">
+                        <p class="mb-0 ms-2"> call log</p>
+                       
+                    </div>
+                    <div class="memebrs p-0 d-flex align-items-center">
+                        <div class=" d-flex align-items-center p-1">
+                            <img src="./assets/sms.png" width="15" alt="">
+                            <p class="mb-0 ms-2"> SMS</p>
+                            
+                        </div>
+                        <div class="border-start p-1 " style="height: 100%;">
+                            <img src="./assets/downarrow.png" width="8" alt="">
+                        </div>
+                    </div>
+                   
+                    <div class="memebrs d-flex align-items-center">
+                        <img src="./assets/task.png" width="10" alt="">
+                        <p class="mb-0 ms-2">Task</p>
+                       
+                    </div>
+                    <div class="memebrs d-flex align-items-center">
+                        <img src="./assets/meeting.png" width="10" alt="">
+                        <p class="mb-0 ms-2"> meeeting</p>
+                       
+                    </div>
+
+                    <div class="memebrs d-flex align-items-center">
+                        <img src="./assets/salesAc.png" width="10" alt="">
+                        <p class="mb-0 ms-2"> sales Activities</p>
+                       
+                    </div>
+                    <div class="memebrs p-0 d-flex align-items-center"> 
+                        <div class=" d-flex align-items-center p-1">
+                            <img src="./assets/deals.png" width="10" alt="">
+                            <p class="mb-0 ms-2"> Add Deal</p>
+                            
+                        </div>
+                        <div class="border-start p-1" style="height: 100%;">
+                            <img src="./assets/downarrow.png" width="8" alt="">
+                        </div>
+                    </div>
+
+                    <button class="backblue px-3 py-2 ms-0 text-light addbutton position-relative">
+                        <input type="file" class="winputw" name="" id="">
+                       Add File
+                      </button>
+                    
+                </div>
+                <div class="row">
+                    <div class="col-md-2 p-2 border-end leftsideinnerbar">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="./assets/iconpro.png" width="60" height="60" class="circleredius" alt="">
+                            <div class="ms-2">
+                                <p class="mb-0 font13">Spector Calista</p>
+                                <span class="minifont">Sales Mnager</span>
+                            </div>
+                       </div>
+
+                       <div class="detailsStart d-flex justify-content-between align-items-center mx-2">
+                                <div>
+                                    <div class="d-flex mb-2">
+                                        <p class="mb-0 minifont">score</p>
+                                        <p class="mb-0 minifont ms-2">Customer fit</p>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <h6 class="mb-0">65</h6>
+                                        <img src="./assets/startgrop.png" class="ms-3 starticons" alt="">
+                                    </div>
+                                </div>
+
+                                <img src="./assets/arroeblueright.png" width="20" alt="">
+                                
+                       </div>
+
+                       <div class="d-flex align-items-center justify-content-between mt-3 mb-3 px-2">
+                           <h6 class="mb-0 font12">Contact information</h6>
+                           <img src="./assets/settingborder.png"  width="20" alt="">
+                       </div>
+
+
+
+                       <div>
+                        <ul class="contactinfoul">
+                            <li class=""> <img src="./assets/user.png" alt=""><a href="./second.html" class="text-dark">contact details</a></li>
+  
+                            <li class=""><img src="./assets/grid.png" alt=""><a href="./overviewpage.html" class="text-dark">Overview</a></li>
+                            <li class=""> <img src="./assets/contacticon.png" alt=""><a href="./contract.html" class="text-dark">REQ</a></li>
+                            <li><a href="./conve.html" class="text-dark"><img src="./assets/recent.png" alt=""> Conversations</a></li>
+                            <li><img src="./assets/activity.png" alt=""><a href="./activities.html" class="text-dark">Activities</a></li>
+                            <!-- <li><a href="/allfrom.html" class="text-dark"><img src="./assets/deals.png" alt="">Deals</a></li>
+                            <li>
+                                 <img src="./assets/freddy.png" alt="">
+                                Friend Ai insights
+                            </li> -->
+  
+                            <li class="activeinsideofleftbar">
+                                <img src="./assets/activity.png" alt="">
+                                <a href="./files.html" class="text-dark">Files</a>
+                                
+                            </li>
+  
+                            <!-- <li>
+                              <img src="./assets/activity.png" alt="">
+                              <a href="./files.html" class="text-dark">Setting</a>  
+                          </li> -->
+                          </ul>
+                       </div>
+                    </div>
+                    <div class="col-md-10 px-0  rigthbarsection">
+                        
+                                <!-- <div class="d-flex centerting align-items-center justify-content-center flex-column">
+                                      <img src="./assets/fileuploader.png" width="100" alt="">
+                                      <p class="font13 colorcc mt-3">No files found.</p>
+                                      <button class="backblue px-3 py-2 ms-0 text-light addbutton">
+                                        add file
+                                      </button>
+                                </div> -->
+
+
+                                <div class="p-4">
+                                    <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="card">
+                                                    <div class="folder-icon"></div>
+                                                    <div class="text-container">
+                                                        <h3>Documents</h3>
+                                                        <span>24 Files</span>
+                                                    </div>
+                                                    <div class="ab-icons">
+                                                        <div class="icon-a">A</div>
+                                                        <div class="icon-b">B</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card">
+                                                    <div class="folder-icon"></div>
+                                                    <div class="text-container">
+                                                        <h3>Documents</h3>
+                                                        <span>24 Files</span>
+                                                    </div>
+                                                    <div class="ab-icons">
+                                                        <div class="icon-a">A</div>
+                                                        <div class="icon-b">B</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="card">
+                                                    <div class="folder-icon"></div>
+                                                    <div class="text-container">
+                                                        <h3>Documents</h3>
+                                                        <span>24 Files</span>
+                                                    </div>
+                                                    <div class="ab-icons">
+                                                        <div class="icon-a">A</div>
+                                                        <div class="icon-b">B</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                    
+                                </div>
+                    </div>
+                    
+                </div>
+               
+            </div>
+              
+        </section>
+
+
+
+        <div class="rightbar">
+            <div class="mb-3 text-center mt-4">
+                <a href="./index.html"><img src="./assets/sideorangeicon.png" alt="" class="orangeiconleft"></a>
+            </div>
+            <ul class="iconbar">
+                <!-- <li  class="activeliicon"> <a href="./second.html"> <img src="./assets/ficon1.png" alt=""></a></li> -->
+                <li><a href="./index.html"><i class="fa-solid fa-building"></i></a></li>                    
+                <!-- <li><a href="./hotel.html"><i class="fa-solid fa-building"></i></a></li> -->
+                <!-- <li><a href="./bar.html"> <img src="./assets/bar-counter.png" alt=""></a></li> -->
+                <!-- <li><a href="./visa.html"><img src="./assets/visa.png" alt=""></a></li> -->
+                <!-- <li><a href="./shield.html"><img src="./assets/shield.png" alt=""></a></li> -->
+                <li><a href="./project.html"><img src="./assets/ficon6.png" alt=""></a></li>
+                <li><a href="./QcTeam.html"><i class="fa-solid fa-address-book"></i></a></li>
+                <!-- <li><a href="./cab.html"><img src="./assets/taxi.png" alt=""></a></li> -->
+                <!-- <li><a href="./user.html"><img src="./assets/user.png" alt=""></a></li>
+                <li><a href="./plane.html"><img src="./assets/plane.png" alt=""></a></li> -->
+                
+        </ul>
+        </div>
+
+
+   
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.0.7/js/dataTables.bootstrap5.js"></script>
+   
+
+    </script>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+
